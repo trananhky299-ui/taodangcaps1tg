@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đỉnh Cao Olympia — Tổng Ôn THPT (10, 11, 12) &amp; Việt Nam Xưa - Nay</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)]">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[var(--content)] border border-[var(--border)] flex items-center justify-center shrink-0 text-[var(--warning)]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20c-4.5-1.5-7-5.5-7-10.5C5 6.5 6.5 4 8.5 3" />
+            <path d="M12 20c4.5-1.5 7-5.5 7-10.5 0-3-1.5-5.5-3.5-6.5" />
+            <circle cx="12" cy="9" r="2.5" />
+            <path d="M9 21h6" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-sm sm:text-base truncate">Đỉnh Cao Olympia Việt Nam</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">THPT 10 · 11 · 12 (GDPT 2018) &amp; Triều Đại · Trạng Nguyên · XH 2026</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-sound" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-90 transition">
+          🔊 Âm thanh
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Scrollable Tab Bar -->
+    <nav class="max-w-5xl mx-auto px-3 sm:px-5 pb-2 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap" aria-label="Chế độ học và thi">
+      <button type="button" data-tab="home" class="tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+        🏛️ Tổng Quan
+      </button>
+      <button type="button" data-tab="olympia" class="tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] transition">
+        🏆 Thi Olympia 4 Phần
+      </button>
+      <button type="button" data-tab="practice" class="tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] transition">
+        📚 Tổng Ôn Theo Môn (10-11-12)
+      </button>
+      <button type="button" data-tab="bank" class="tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] transition">
+        🔎 Kho 220 Câu Hỏi &amp; Đáp Án
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
+    <!-- TAB 1: HOME -->
+    <section id="view-home" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="space-y-1.5">
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">
+            Đấu Trường Tri Thức Olympia &amp; Tổng Ôn THPT Việt Nam Xưa – Nay
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Bộ đề trắc nghiệm 4 đáp án (A, B, C, D) tổng hợp 220 câu hỏi đã kiểm chứng thực tế: bao quát các Triều đại phong kiến, Khoa bảng &amp; Trạng nguyên, Tình hình Nhà nước - Xã hội hiện tại (2025–2026: 34 ĐVHC cấp tỉnh, 9 TP trực thuộc TW, chính quyền địa phương 2 cấp, Nghị quyết 57, miễn học phí công lập, di sản UNESCO mới...) cùng trọn bộ 9 môn THPT lớp 10, 11, 12 theo Chương trình GDPT 2018.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-[var(--card-border)]">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div id="st-total" class="text-base sm:text-lg font-extrabold font-mono tabular-nums">220 câu</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Ngân hàng câu hỏi</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div id="st-best" class="text-base sm:text-lg font-extrabold font-mono tabular-nums text-[var(--warning)]">0 điểm</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Kỷ lục Vòng Nguyệt Quế</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div id="st-acc" class="text-base sm:text-lg font-extrabold font-mono tabular-nums">0 lượt</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Số câu đã làm &amp; Tỷ lệ đúng</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div id="st-saved" class="text-base sm:text-lg font-extrabold font-mono tabular-nums">0 sai · 0 sao</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Lưu tự động để ôn lại</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Mode Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--warning)]">Trường quay S14</div>
+            <h2 class="text-base font-bold">Thi Đấu Olympia 4 Phần</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Đầy đủ 4 vòng: Khởi Động (12 câu/12 lĩnh vực) → Vượt Chướng Ngại Vật (mở hàng ngang &amp; bấm chuông từ khóa) → Tăng Tốc (40·30·20·10đ theo giây) → Về Đích &amp; Ngôi Sao Hy Vọng ⭐.
+            </p>
+          </div>
+          <button type="button" id="go-olympia" class="w-full py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+            Vào Thi Olympia Ngay →
+          </button>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--success)]">Luyện đề tự chọn</div>
+            <h2 class="text-base font-bold">Tổng Ôn Theo Môn &amp; Lớp 10·11·12</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Lọc đề theo môn (Toán, Lí, Hóa IUPAC, Sinh, Tin, Văn, Sử, Địa, Anh, Triều đại, Trạng nguyên, XH 2026), theo khối lớp, xem giải thích ngay hoặc thi thử tính giờ, ôn lại câu sai.
+            </p>
+          </div>
+          <button type="button" id="go-practice" class="w-full py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">
+            Tạo Bộ Đề Tổng Ôn →
+          </button>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">Tra cứu &amp; Flashcard</div>
+            <h2 class="text-base font-bold">Kho Tri Thức 220 Câu Hỏi</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Tìm kiếm tức thì theo từ khóa, lọc theo chuyên đề và khối lớp, bật/tắt chế độ ẩn đáp án để tự nhẩm ôn bài trước kỳ thi.
+            </p>
+          </div>
+          <button type="button" id="go-bank" class="w-full py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">
+            Mở Kho Câu Hỏi →
+          </button>
+        </div>
+      </div>
+
+      <!-- 12 Subject Quick Matrix -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-bold">12 Chuyên Đề Kiến Thức (Chạm vào môn bất kỳ để luyện ngay)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Phím tắt khi thi: A · B · C · D hoặc 1 · 2 · 3 · 4</span>
+        </div>
+        <div id="subject-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: OLYMPIA 4 ROUNDS -->
+    <section id="view-olympia" class="hidden space-y-4">
+      <div id="oly-container"></div>
+    </section>
+
+    <!-- TAB 3: PRACTICE -->
+    <section id="view-practice" class="hidden space-y-4">
+      <div id="prac-container"></div>
+    </section>
+
+    <!-- TAB 4: QUESTION BANK -->
+    <section id="view-bank" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <div class="sm:col-span-2">
+            <label for="bk-q" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Tìm từ khóa</label>
+            <input id="bk-q" type="search" placeholder="VD: Trạng nguyên, 34 đơn vị, Nghị quyết 57, IUPAC, Bayes..." class="w-full px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
+          </div>
+          <div>
+            <label for="bk-cat" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Chuyên đề / Môn</label>
+            <select id="bk-cat" class="w-full px-2.5 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="all">Tất cả 12 chuyên đề</option>
+            </select>
+          </div>
+          <div>
+            <label for="bk-grade" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Khối lớp</label>
+            <select id="bk-grade" class="w-full px-2.5 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="all">Tất cả khối lớp</option>
+              <option value="Lớp 10">Lớp 10</option>
+              <option value="Lớp 11">Lớp 11</option>
+              <option value="Lớp 12">Lớp 12</option>
+              <option value="Tổng hợp">Tổng hợp (VN Xưa &amp; Nay)</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+          <span id="bk-count" class="text-xs font-semibold text-[var(--muted-foreground)]"></span>
+          <button type="button" id="bk-toggle-ans" class="px-3 py-1 rounded-md text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+            Ẩn đáp án (Tự nhẩm Flashcard)
+          </button>
+        </div>
+      </div>
+      <div id="bk-list" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <script>
+window.OLYMPIA_DATA = 
+{"categories":[{"id":"trieu-dai","name":"Triều Đại & Quốc Gia VN","short":"Triều Đại VN","group":"vn"},{"id":"trang-nguyen","name":"Khoa Bảng & Trạng Nguyên","short":"Trạng Nguyên","group":"vn"},{"id":"nha-nuoc-xh","name":"Nhà Nước & Xã Hội Hiện Tại","short":"Xã Hội 2026","group":"vn"},{"id":"toan","name":"Toán Học (10-11-12)","short":"Toán Học","group":"khtn"},{"id":"vat-li","name":"Vật Lí (10-11-12)","short":"Vật Lí","group":"khtn"},{"id":"hoa-hoc","name":"Hóa Học IUPAC (10-11-12)","short":"Hóa Học","group":"khtn"},{"id":"sinh-hoc","name":"Sinh Học (10-11-12)","short":"Sinh Học","group":"khtn"},{"id":"tin-hoc","name":"Tin Học (10-11-12)","short":"Tin Học","group":"khtn"},{"id":"ngu-van","name":"Ngữ Văn (10-11-12)","short":"Ngữ Văn","group":"khxh"},{"id":"lich-su","name":"Lịch Sử THPT (10-11-12)","short":"Lịch Sử","group":"khxh"},{"id":"dia-li","name":"Địa Lí THPT (10-11-12)","short":"Địa Lí","group":"khxh"},{"id":"tieng-anh","name":"Tiếng Anh (10-11-12)","short":"Tiếng Anh","group":"khxh"}],"questions":[{"id":"TD01","category":"trieu-dai","grade":"Tổng hợp","difficulty":"Khởi động","question":"Nhà nước đầu tiên trong lịch sử dân tộc Việt Nam là nhà nước Văn Lang, đóng đô ở đâu?","options":["Cổ Loa (Đông Anh, Hà Nội)","Hoa Lư (Ninh Bình)","Mê Linh (Hà Nội)","Phong Châu (Phú Thọ)"],"answer":3,"explanation":"Nhà nước Văn Lang thời các vua Hùng đóng đô tại Phong Châu (nay thuộc tỉnh Phú Thọ). Cổ Loa là kinh đô nước Âu Lạc thời An Dương Vương."},{"id":"TD02","category":"trieu-dai","grade":"Tổng hợp","difficulty":"Khởi động","question":"Năm 544, sau khi đánh bại quân Lương, Lý Bí lên ngôi Hoàng đế (Lý Nam Đế) và đặt quốc hiệu nước ta là gì?","options":["Vạn Xuân","Đại Cồ Việt","Âu Lạc","Đại Ngu"],"answer":0,"explanation":"Mùa xuân năm 544, Lý Bí lên ngôi Lý Nam Đế, đặt quốc hiệu là Vạn Xuân với mong muốn xã tắc trường tồn muôn mùa xuân, đóng đô ở cửa sông Tô Lịch."},{"id":"TD03","category":"trieu-dai","grade":"Tổng hợp","difficulty":"Khởi động","question":"Chiến thắng Bạch Đằng năm 938 của Ngô Quyền đã chấm dứt hơn một thiên niên kỷ Bắc thuộc và tiêu diệt đạo quân xâm lược của triều đại nào?","options":["Quân Nam Hán","Quân Tống","Quân Đường","Quân Lương"],"answer":0,"explanation":"Năm 938, Ngô Quyền dùng kế đóng cọc gỗ bịt sắt trên sông Bạch Đằng, đánh tan quân Nam Hán do Lưu Hoằng Tháo chỉ huy, mở ra kỷ nguyên độc lập tự chủ lâu dài."},{"id":"TD04","category":"trieu-dai","grade":"Tổng hợp","difficulty":"Khởi động","question":"Năm 968, sau khi dẹp loạn 12 sứ quân, Đinh Bộ Lĩnh lên ngôi Hoàng đế (Đinh Tiên Hoàng) và đặt quốc hiệu nước ta là gì?","options":["Vạn Xuân","Đại Nam","Đại Việt","Đại Cồ Việt"],"answer":3,"explanation":"Năm 968, Đinh Bộ Lĩnh thống nhất đất nước, lên ngôi Hoàng đế, đặt quốc hiệu là Đại Cồ Việt và đóng đô tại Hoa Lư (Ninh Bình)."},{"id":"TD05","category":"trieu-dai","grade":"Lớp 10","difficulty":"Khởi động","question":"Ai là vị vua ban 'Chiếu dời đô' (Thiên đô chiếu) năm 1010, chuyển kinh đô từ Hoa Lư ra thành Đại La và đổi tên thành Thăng Long?","options":["Lý Thái Tổ (Lý Công Uẩn)","Lê Đại Hành","Lý Thánh Tông","Lý Nhân Tông"],"answer":0,"explanation":"Mùa thu năm 1010 (Canh Tuất), vua Lý Thái Tổ (Lý Công Uẩn) ban Chiếu dời đô, đưa kinh đô từ Hoa Lư về Đại La và đổi tên thành Thăng Long."},{"id":"TD06","category":"trieu-dai","grade":"Lớp 10","difficulty":"Tăng tốc","question":"Quốc hiệu 'Đại Việt' chính thức bắt đầu được sử dụng vào năm 1054 dưới triều vị vua nào của nhà Lý?","options":["Lý Thánh Tông","Lý Thái Tông","Lý Nhân Tông","Lý Thái Tổ"],"answer":0,"explanation":"Năm 1054, khi lên ngôi, vua Lý Thánh Tông đã đổi quốc hiệu từ Đại Cồ Việt thành Đại Việt — quốc hiệu tồn tại lâu dài nhất trong lịch sử trung đại Việt Nam."},{"id":"TD07","category":"trieu-dai","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Bộ luật thành văn đầu tiên trong lịch sử phong kiến Việt Nam được ban hành năm 1042 dưới thời vua Lý Thái Tông có tên là gì?","options":["Quốc triều hình luật","Hình luật","Hình thư","Hoàng Việt luật lệ"],"answer":2,"explanation":"Năm 1042, vua Lý Thái Tông ban hành bộ 'Hình thư' — bộ luật thành văn đầu tiên của nước ta. Thời Trần có 'Hình luật', thời Lê sơ có 'Quốc triều hình luật' (Luật Hồng Đức), thời Nguyễn có 'Hoàng Việt luật lệ' (Luật Gia Long)."},{"id":"TD08","category":"trieu-dai","grade":"Lớp 11","difficulty":"Khởi động","question":"Trong kháng chiến chống quân Nguyên - Mông lần thứ hai (1285), hội nghị nào do Thượng hoàng Trần Thánh Tông triệu tập các bô lão cả nước để hỏi ý kiến hòa hay đánh?","options":["Hội nghị Diên Hồng","Hội thề Lũng Nhai","Hội nghị Bình Than","Hội thề Đông Quan"],"answer":0,"explanation":"Đầu năm 1285, Thượng hoàng Trần Thánh Tông mở Hội nghị Diên Hồng tại Thăng Long; muôn miệng một lời các bô lão đều hô vang 'Đánh!'. Hội nghị Bình Than (1282) là hội nghị vương hầu, tướng lĩnh."},{"id":"TD09","category":"trieu-dai","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Năm 1400, Hồ Quý Ly lập ra nhà Hồ, dời đô về Tây Đô (Thanh Hóa) và đổi quốc hiệu nước ta thành gì?","options":["Đại Nam","Đại Ngu","Đại Cồ Việt","An Nam"],"answer":1,"explanation":"Hồ Quý Ly đặt quốc hiệu là Đại Ngu (chữ 'Ngu' có nghĩa là sự yên vui, hòa bình thịnh trị) và xây dựng Thành Nhà Hồ (Tây Đô) bằng đá khối độc đáo."},{"id":"TD10","category":"trieu-dai","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Bộ 'Quốc triều hình luật' (còn gọi là Bộ luật Hồng Đức) với nhiều điểm tiến bộ bảo vệ quyền lợi phụ nữ được hoàn chỉnh dưới triều vua nào?","options":["Lê Thái Tổ","Lê Thái Tông","Lê Thánh Tông","Lê Nhân Tông"],"answer":2,"explanation":"Quốc triều hình luật được hoàn thiện dưới triều vua Lê Thánh Tông (niên hiệu Quang Thuận và Hồng Đức, 1460–1497), đỉnh cao thịnh trị của chế độ phong kiến Đại Việt."},{"id":"TD11","category":"trieu-dai","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Trong cải cách hành chính năm 1466, vua Lê Thánh Tông đã xóa bỏ chức Tướng quốc, Đại tổng quản và chia cả nước thành bao nhiêu đạo thừa tuyên (đến năm 1471 thêm đạo thứ 13)?","options":["24 lộ phủ","12 đạo thừa tuyên (sau thêm Quảng Nam là 13)","30 tỉnh và 1 phủ Thừa Thiên","10 đạo thừa tuyên"],"answer":1,"explanation":"Năm 1466, Lê Thánh Tông chia cả nước làm 12 đạo thừa tuyên, đến năm 1471 lập thêm đạo thừa tuyên Quảng Nam (thứ 13). Còn 30 tỉnh + 1 phủ Thừa Thiên là cải cách của vua Minh Mạng (1831–1832)."},{"id":"TD12","category":"trieu-dai","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Thời kỳ Trịnh - Nguyễn phân tranh (thế kỷ XVII - XVIII), ranh giới chia cắt Đàng Trong và Đàng Ngoài là con sông nào?","options":["Sông Gianh (Quảng Bình cũ)","Sông Thu Bồn","Sông Bến Hải (Quảng Trị)","Sông Mã"],"answer":0,"explanation":"Sông Gianh (Linh Giang) là ranh giới lịch sử phân chia Đàng Ngoài (vua Lê - chúa Trịnh) và Đàng Trong (chúa Nguyễn) suốt gần hai thế kỷ."},{"id":"TD13","category":"trieu-dai","grade":"Lớp 11","difficulty":"Khởi động","question":"Mùa xuân năm Kỷ Dậu (1789), Hoàng đế Quang Trung đã chỉ huy quân Tây Sơn đại phá 29 vạn quân Thanh trong trận quyết chiến chiến lược nào?","options":["Ngọc Hồi - Đống Đa","Chi Lăng - Xương Giang","Tốt Động - Chúc Động","Rạch Gầm - Xoài Mút"],"answer":0,"explanation":"Mồng 5 Tết Kỷ Dậu (1789), đại quân Tây Sơn do Hoàng đế Quang Trung (Nguyễn Huệ) chỉ huy giành đại thắng tại Ngọc Hồi - Đống Đa, giải phóng kinh thành Thăng Long. Rạch Gầm - Xoài Mút (1785) là trận đánh quân Xiêm."},{"id":"TD14","category":"trieu-dai","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Quốc hiệu 'Việt Nam' chính thức xuất hiện lần đầu tiên trong lịch sử vào năm 1804 dưới triều vị hoàng đế nào?","options":["Vua Gia Long","Vua Tự Đức","Vua Minh Mạng","Vua Thiệu Trị"],"answer":0,"explanation":"Năm 1804 (Giáp Tý), dưới triều vua Gia Long (Nguyễn Ánh), quốc hiệu 'Việt Nam' chính thức được công bố tại kinh đô Phú Xuân."},{"id":"TD15","category":"trieu-dai","grade":"Lớp 11","difficulty":"Về đích","question":"Năm 1839, vị vua nào của triều Nguyễn đã đổi quốc hiệu nước ta từ 'Việt Nam' sang 'Đại Nam' và thực hiện cuộc cải cách hành chính chia cả nước thành 30 tỉnh và 1 phủ Thừa Thiên?","options":["Vua Hàm Nghi","Vua Gia Long","Vua Tự Đức","Vua Minh Mạng"],"answer":3,"explanation":"Vua Minh Mạng thực hiện cải cách hành chính lớn năm 1831–1832 chia cả nước thành 30 tỉnh và 1 phủ Thừa Thiên, và năm 1838–1839 chính thức đổi quốc hiệu thành Đại Nam."},{"id":"TD16","category":"trieu-dai","grade":"Lớp 10","difficulty":"Về đích","question":"Thứ tự đúng theo dòng thời gian của các triều đại phong kiến Việt Nam từ thế kỷ X đến thế kỷ XV là phương án nào?","options":["Ngô → Tiền Lê → Đinh → Lý → Trần → Hồ → Mạc","Ngô → Đinh → Lý → Tiền Lê → Trần → Hồ → Hậu Lê","Ngô → Đinh → Tiền Lê → Lý → Trần → Hồ → Hậu Lê","Đinh → Ngô → Tiền Lê → Lý → Trần → Hậu Lê → Hồ"],"answer":2,"explanation":"Trình tự lịch sử: Nhà Ngô (939–965) → Nhà Đinh (968–980) → Nhà Tiền Lê (980–1009) → Nhà Lý (1009–1225) → Nhà Trần (1225–1400) → Nhà Hồ (1400–1407) → Nhà Hậu Lê (Lê sơ từ 1428)."},{"id":"TD17","category":"trieu-dai","grade":"Lớp 11","difficulty":"Về đích","question":"Chính sách 'Ngụ binh ư nông' (gửi binh ở nhà nông: thời bình thay phiên về làm ruộng, thời chiến huy động toàn quân) bắt đầu được áp dụng quy củ từ thời nào?","options":["Thời Pháp thuộc","Thời Văn Lang - Âu Lạc","Thời nhà Nguyễn","Thời Lý - Trần"],"answer":3,"explanation":"Chính sách 'Ngụ binh ư nông' được xây dựng và hoàn thiện rực rỡ dưới thời Lý - Trần, giúp Đại Việt vừa đảm bảo sức sản xuất nông nghiệp vừa huy động quân đội hùng hậu khi có ngoại xâm."},{"id":"TD18","category":"trieu-dai","grade":"Lớp 12","difficulty":"Khởi động","question":"Ngày 2/7/1976, tại kỳ họp thứ nhất Quốc hội khóa VI của nước Việt Nam thống nhất đã quyết định đặt quốc hiệu nước ta là gì?","options":["Cộng hòa miền Nam Việt Nam","Cộng hòa Xã hội Chủ nghĩa Việt Nam","Liên bang Đông Dương","Việt Nam Dân chủ Cộng hòa"],"answer":1,"explanation":"Ngày 2/7/1976, Quốc hội khóa VI quyết định đổi tên nước thành Cộng hòa Xã hội Chủ nghĩa Việt Nam, Thủ đô là Hà Nội, thành phố Sài Gòn - Gia Định chính thức mang tên Thành phố Hồ Chí Minh."},{"id":"TN01","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Khởi động","question":"Khoa thi Nho học đầu tiên trong lịch sử Việt Nam (khoa Minh kinh bác học năm Ất Mão 1075) dưới triều vua Lý Nhân Tông có ai là người đỗ đầu (Thủ khoa khai khoa)?","options":["Nguyễn Hiền","Lê Văn Hưu","Mạc Đĩnh Chi","Lê Văn Thịnh"],"answer":3,"explanation":"Năm 1075, vua Lý Nhân Tông mở khoa thi Nho học đầu tiên để tuyển chọn nhân tài; Lê Văn Thịnh (quê Bắc Ninh) đỗ đầu. Lúc này triều Lý chưa đặt danh hiệu Trạng nguyên."},{"id":"TN02","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Danh hiệu 'Tam khôi' (Trạng nguyên, Bảng nhãn, Thám hoa) chính thức được đặt ra năm 1246 dưới triều vua Trần Thái Tông. Vị Trạng nguyên đầu tiên được ghi tên đứng đầu danh sách 47 Trạng nguyên tại Văn Miếu là ai?","options":["Nguyễn Hiền","Đào Tiêu","Trần Quốc Lặc","Nguyễn Quan Quang"],"answer":3,"explanation":"Khoa thi Bính Ngọ (1246) đời Trần Thái Tông định lệ Tam khôi, Nguyễn Quan Quang (quê Tam Sơn, Bắc Ninh) đỗ Trạng nguyên đầu tiên của lịch sử khoa cử Đại Việt."},{"id":"TN03","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Khởi động","question":"Vị Trạng nguyên trẻ tuổi nhất trong lịch sử khoa bảng Việt Nam (đỗ Trạng nguyên năm 1247 khi mới 13 tuổi), nổi tiếng với giai thoại dùng con kiến buộc chỉ xâu qua vỏ ốc chín khúc là ai?","options":["Vũ Tuấn Chiêu","Nguyễn Hiền","Nguyễn Trực","Lương Thế Vinh"],"answer":1,"explanation":"Nguyễn Hiền (1234–1255, quê Nam Định cũ) đỗ Trạng nguyên khoa Đinh Mùi (1247) đời Trần Thái Tông khi mới 13 tuổi, giải đố sứ thần phương Bắc bằng cách bôi mỡ kiến xâu sợi chỉ qua vỏ ốc xoắn."},{"id":"TN04","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Khởi động","question":"Trong cùng khoa thi năm Đinh Mùi (1247) mà Nguyễn Hiền đỗ Trạng nguyên, người đỗ Bảng nhãn (khi 18 tuổi) sau này trở thành nhà sử học biên soạn bộ quốc sử 'Đại Việt sử ký' là ai?","options":["Lê Văn Hưu","Phan Huy Chú","Ngô Sĩ Liên","Phan Phu Tiên"],"answer":0,"explanation":"Khoa Đinh Mùi (1247) nổi tiếng bậc nhất sử Việt: Trạng nguyên Nguyễn Hiền (13 tuổi), Bảng nhãn Lê Văn Hưu (18 tuổi - tác giả 'Đại Việt sử ký' hoàn thành năm 1272), Thám hoa Đặng Ma La (14 tuổi)."},{"id":"TN05","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Khởi động","question":"Danh sĩ nào đỗ Trạng nguyên năm 1304 đời Trần Anh Tông, nổi tiếng với bài phú 'Ngọc tỉnh liên' (Hoa sen trong giếng ngọc) và được vua Nguyên phong tặng danh hiệu 'Lưỡng quốc Trạng nguyên'?","options":["Mạc Đĩnh Chi","Phùng Khắc Khoan","Nguyễn Bỉnh Khiêm","Giáp Hải"],"answer":0,"explanation":"Mạc Đĩnh Chi (1272–1346) tướng mạo kém sắc nhưng tài học siêu quần; ông làm bài phú 'Ngọc tỉnh liên' thuyết phục vua Trần Anh Tông trao ngôi Trạng nguyên và khi đi sứ khiến triều đình nhà Nguyên kính phục phong 'Lưỡng quốc Trạng nguyên'."},{"id":"TN06","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Khởi động","question":"Vị Trạng nguyên nào thời vua Lê Thánh Tông (đỗ năm 1463) được mệnh danh là 'Trạng Lường', tác giả cuốn sách toán học cổ nổi tiếng 'Đại thành toán pháp'?","options":["Lương Thế Vinh","Vũ Hữu","Lê Quý Đôn","Nguyễn Trực"],"answer":0,"explanation":"Lương Thế Vinh (1441–1496) đỗ Trạng nguyên khoa Quý Mùi (1463), giỏi cả văn chương, âm nhạc (Hý phường phả lục) và toán học (Đại thành toán pháp), dùng phép cân thuyền để cân voi nên dân gian gọi là 'Trạng Lường'."},{"id":"TN07","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Khởi động","question":"Danh nhân văn hóa nào đỗ Trạng nguyên năm 1535 dưới triều nhà Mạc (khi đã 45 tuổi), cáo quan về lập quán Trung Tân và am Bạch Vân, được nhân dân tôn xưng là 'Tuyết Giang Phu Tử' hay 'Trạng Trình'?","options":["Nguyễn Bỉnh Khiêm","Giáp Hải","Nguyễn Đăng Đạo","Phạm Đôn Lễ"],"answer":0,"explanation":"Nguyễn Bỉnh Khiêm (1491–1585, quê Vĩnh Bảo, Hải Phòng) đỗ Trạng nguyên năm Ất Mùi (1535), giữ tước Trình Tuyền Hầu / Trình Quốc Công nên dân gian tôn kính gọi là Trạng Trình."},{"id":"TN08","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Câu danh ngôn bất hủ 'Hiền tài là nguyên khí của quốc gia, nguyên khí thịnh thì thế nước mạnh mà vươn cao...' được khắc trên bia Tiến sĩ khoa Nhâm Tuất (1442) tại Văn Miếu - Quốc Tử Giám là của danh nho nào?","options":["Thân Nhân Trung","Chu Văn An","Lương Thế Vinh","Nguyễn Trãi"],"answer":0,"explanation":"Năm 1484, theo lệnh vua Lê Thánh Tông dựng bia Tiến sĩ, Đông các Đại học sĩ Thân Nhân Trung đã soạn bài văn bia khoa thi năm Nhâm Tuất (1442) với câu mở đầu nổi tiếng 'Hiền tài là nguyên khí của quốc gia'."},{"id":"TN09","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Về đích","question":"Ai là nữ Tiến sĩ đầu tiên và duy nhất trong lịch sử khoa cử phong kiến Việt Nam, phải cải trang thành nam giới mang tên Nguyễn Du đi thi dưới triều nhà Mạc và đỗ đầu?","options":["Nguyễn Thị Duệ (Bà chúa Sao)","Bà Huyện Thanh Quan","Hồ Xuân Hương","Đoàn Thị Điểm"],"answer":0,"explanation":"Nguyễn Thị Duệ (1574–1654, quê Chí Linh, Hải Dương cũ) giả trai đi thi hội dưới triều Mạc Kính Cung ở Cao Bằng năm 1594 và đỗ đầu, sau được phong làm Lễ phi (Tinh Phi / Bà chúa Sao), dạy học cho các cung tần và chấm bài thi."},{"id":"TN10","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Trong lịch sử khoa cử Việt Nam, 'Tam nguyên' là danh hiệu chỉ người đỗ đầu liên tiếp cả 3 kỳ thi Hương (Giải nguyên), thi Hội (Hội nguyên) và thi Đình. Danh sĩ thời Nguyễn nào được gọi là 'Tam nguyên Yên Đổ'?","options":["Nguyễn Khuyến","Trần Bích San","Vũ Phạm Hàm","Chu Mạnh Trinh"],"answer":0,"explanation":"Nhà thơ Nguyễn Khuyến (1835–1909, quê Yên Đổ, Bình Lục, Hà Nam cũ) đỗ Giải nguyên (1864), Hội nguyên và Đình nguyên Hoàng giáp (1871) — do nhà Nguyễn không lấy danh hiệu Trạng nguyên nên Đình nguyên là bậc cao nhất, ông được gọi là Tam nguyên Yên Đổ."},{"id":"TN11","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Về đích","question":"Dân gian quen gọi Phùng Khắc Khoan (1528–1613) — vị sứ thần mang giống ngô (bắp) và nghề dệt lượt về dạy dân — là 'Trạng Bùng'. Tuy nhiên trên thực tế học vị khoa bảng chính thức của ông là gì?","options":["Thám hoa","Hoàng giáp (Đệ nhị giáp Tiến sĩ xuất thân)","Trạng nguyên","Bảng nhãn"],"answer":1,"explanation":"Đây là câu hỏi bẫy kinh điển của Olympia! Phùng Khắc Khoan đỗ Hoàng giáp khoa Canh Thìn (1580) đời Lê Thế Tông (không phải đỗ Trạng nguyên), nhưng vì tài năng kiệt xuất và công lao to lớn nên nhân dân yêu kính tôn ông là 'Trạng Bùng'."},{"id":"TN12","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Triều đại phong kiến nào trong lịch sử Việt Nam đã chủ trương 'Tứ bất lập' (trong đó có quy định KHÔNG lấy danh hiệu Trạng nguyên trong các kỳ thi Đình)?","options":["Nhà Trần","Nhà Lê sơ","Nhà Mạc","Nhà Nguyễn"],"answer":3,"explanation":"Nhà Nguyễn đặt lệ 'Tứ bất' (không lập Tể tướng, không lập Hoàng hậu khi sống, không lấy Trạng nguyên, không phong Vương cho người ngoài hoàng tộc). Vì vậy ở các khoa thi Đình triều Nguyễn, người đỗ cao nhất thường chỉ dừng ở Bảng nhãn, Thám hoa hoặc Hoàng giáp."},{"id":"TN13","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Về đích","question":"Vị Trạng nguyên cuối cùng trong lịch sử khoa bảng phong kiến Việt Nam (đỗ khoa Bính Thìn năm 1736 dưới thời vua Lê Ý Tông - chúa Trịnh Giang) là ai?","options":["Lưu Danh Công","Nguyễn Phong","Trịnh Tuệ (Trịnh Huệ)","Nguyễn Đăng Đạo"],"answer":2,"explanation":"Trịnh Tuệ (còn gọi là Trịnh Huệ, quê Thanh Hóa) đỗ Trạng nguyên khoa Bính Thìn (1736), là vị Trạng nguyên cuối cùng trong 724 năm từ khoa thi 1075 đến khoa thi Nho học cuối cùng năm 1919."},{"id":"TN14","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Vị 'Tam nguyên Trạng nguyên' Phạm Đôn Lễ (đỗ đầu cả 3 kỳ Hương, Hội, Đình năm 1481 thời Lê Thánh Tông) được nhân dân tôn làm ông tổ nghề thủ công nào nhờ học kỹ thuật khung dệt cải tiến khi đi sứ?","options":["Ông tổ nghề dệt chiếu (Trạng Chiếu)","Ông tổ nghề đúc đồng","Ông tổ nghề thêu","Ông tổ nghề gốm sứ"],"answer":0,"explanation":"Phạm Đôn Lễ (1454–1531, quê Hưng Hà, Thái Bình cũ) đỗ Tam nguyên năm 1481; khi đi sứ nhà Minh học được cách dệt chiếu bằng khung nằm có ngựa đỡ sợi đay, truyền dạy cho dân làng Hối nên được tôn là 'Trạng Chiếu'."},{"id":"TN15","category":"trang-nguyen","grade":"Lớp 10","difficulty":"Khởi động","question":"Hiện nay tại Văn Miếu - Quốc Tử Giám (Hà Nội) còn lưu giữ bao nhiêu tấm bia Đề danh Tiến sĩ (được UNESCO công nhận là Di sản Tư liệu Thế giới)?","options":["108 tấm bia","63 tấm bia","47 tấm bia","82 tấm bia"],"answer":3,"explanation":"Tại Văn Miếu - Quốc Tử Giám hiện lưu giữ 82 tấm bia Tiến sĩ ghi danh các bậc đại khoa từ khoa thi năm 1442 đến khoa thi năm 1779, được UNESCO ghi danh Di sản Tư liệu Thế giới năm 2010."},{"id":"XH01","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Khởi động","question":"Sau cuộc cách mạng sắp xếp, sáp nhập đơn vị hành chính cấp tỉnh năm 2025 (theo Nghị quyết 202/2025/QH15), Việt Nam hiện có tổng cộng bao nhiêu đơn vị hành chính cấp tỉnh?","options":["34 đơn vị","63 đơn vị","54 đơn vị","28 đơn vị"],"answer":0,"explanation":"Từ ngày 12/6/2025, cả nước chính thức sáp nhập từ 63 tỉnh, thành phố xuống còn 34 đơn vị hành chính cấp tỉnh."},{"id":"XH02","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Từ ngày 01/7/2025, Việt Nam chính thức chấm dứt hoạt động của đơn vị hành chính cấp huyện để vận hành mô hình chính quyền địa phương gồm mấy cấp?","options":["4 cấp hành chính","1 cấp (chỉ có cấp tỉnh)","2 cấp (cấp tỉnh và cấp xã/phường/đặc khu)","3 cấp (tỉnh - quận - phường)"],"answer":2,"explanation":"Từ 01/7/2025, theo Hiến pháp sửa đổi và Luật Tổ chức chính quyền địa phương năm 2025, Việt Nam bỏ cấp huyện và vận hành mô hình chính quyền địa phương 2 cấp: cấp tỉnh (tỉnh, TP trực thuộc TW) và cấp xã (xã, phường, đặc khu)."},{"id":"XH03","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Về đích","question":"Tính đến cuối tháng 9/2026 (sau khi các Nghị quyết mới của Quốc hội khóa XVI có hiệu lực từ 20/9/2026), trong tổng số 34 đơn vị hành chính cấp tỉnh của Việt Nam có bao nhiêu thành phố trực thuộc Trung ương?","options":["9 thành phố trực thuộc Trung ương (cùng 25 tỉnh)","8 thành phố trực thuộc Trung ương","6 thành phố trực thuộc Trung ương","5 thành phố trực thuộc Trung ương"],"answer":0,"explanation":"Từ ngày 20/9/2026, Việt Nam có 9 thành phố trực thuộc Trung ương gồm: Hà Nội, TP. Hồ Chí Minh, Hải Phòng, Đà Nẵng, Cần Thơ, Huế, Đồng Nai, Quảng Ninh và Bắc Ninh (cùng 25 tỉnh = 34 ĐVHC cấp tỉnh)."},{"id":"XH04","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Sau đợt sắp xếp, tinh gọn bộ máy Chính phủ từ năm 2025 và được Quốc hội khóa XVI thông qua cho nhiệm kỳ mới (2026–2031), cơ cấu Chính phủ Việt Nam hiện gồm bao nhiêu bộ và cơ quan ngang bộ?","options":["20 bộ và 4 cơ quan ngang bộ","12 bộ và 2 cơ quan ngang bộ","18 bộ và 4 cơ quan ngang bộ","14 bộ và 3 cơ quan ngang bộ"],"answer":3,"explanation":"Sau sắp xếp tinh gọn (giảm 5 bộ so với trước), cơ cấu tổ chức Chính phủ Việt Nam gồm 14 bộ và 3 cơ quan ngang bộ."},{"id":"XH05","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Khởi động","question":"Đại hội đại biểu toàn quốc lần thứ XIV của Đảng Cộng sản Việt Nam mở ra kỷ nguyên phát triển mới của dân tộc đã diễn ra tại Thủ đô Hà Nội vào thời gian nào?","options":["Tháng 09 năm 2025","Tháng 01 năm 2025","Tháng 05 năm 2026","Tháng 01 năm 2026"],"answer":3,"explanation":"Đại hội đại biểu toàn quốc lần thứ XIV của Đảng diễn ra tại Hà Nội vào tháng 01/2026 (từ ngày 19/01/2026)."},{"id":"XH06","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Khởi động","question":"Nghị quyết số 57-NQ/TW (ban hành ngày 22/12/2024) của Bộ Chính trị xác định đột phá chiến lược hàng đầu để phát triển đất nước trong kỷ nguyên mới là lĩnh vực nào?","options":["Phát triển thương mại truyền thống chợ đầu mối","Mở rộng diện tích rừng ngập mặn ven biển","Khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia","Khai thác tài nguyên khoáng sản thô"],"answer":2,"explanation":"Nghị quyết 57-NQ/TW của Bộ Chính trị có tiêu đề và nội dung cốt lõi là: 'Đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia'."},{"id":"XH07","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Khởi động","question":"Theo quyết sách nhân văn của Bộ Chính trị và Nghị quyết của Quốc hội thông qua tháng 6/2025, chính sách miễn hoàn toàn học phí cho học sinh từ mầm non đến hết THPT công lập trên toàn quốc chính thức áp dụng từ năm học nào?","options":["Năm học 2028 - 2029","Năm học 2023 - 2024","Năm học 2030 - 2031","Năm học 2025 - 2026"],"answer":3,"explanation":"Từ năm học 2025 - 2026, toàn bộ trẻ mầm non và học sinh phổ thông đến hết THPT tại các trường công lập trên cả nước được miễn 100% học phí (học sinh ngoài công lập được hỗ trợ mức tương ứng)."},{"id":"XH08","category":"nha-nuoc-xh","grade":"Lớp 12","difficulty":"Khởi động","question":"Từ kỳ thi Tốt nghiệp THPT năm 2025 và 2026 theo Chương trình GDPT 2018, mỗi thí sinh dự thi tổng cộng bao nhiêu môn thi để xét tốt nghiệp?","options":["6 môn (3 môn bắt buộc + bài thi tổ hợp 3 môn)","3 môn (Toán, Ngữ văn, Tiếng Anh bắt buộc)","4 môn (2 môn bắt buộc là Toán, Ngữ văn + 2 môn tự chọn)","5 môn (Toán, Văn, Anh + 2 môn tự chọn)"],"answer":2,"explanation":"Theo phương án thi Tốt nghiệp THPT áp dụng từ năm 2025 (GDPT 2018), thí sinh thi 4 môn gồm 2 môn bắt buộc (Toán, Ngữ văn) và 2 môn tự chọn trong số các môn còn lại được học ở lớp 12."},{"id":"XH09","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Ngày 12/7/2025, quần thể di tích và danh thắng nào của Việt Nam gắn liền với Phật hoàng Trần Nhân Tông và Thiền phái Trúc Lâm đã được UNESCO chính thức công nhận là Di sản Văn hóa Thế giới?","options":["Quần thể di tích và danh thắng Yên Tử - Vĩnh Nghiêm - Côn Sơn, Kiếp Bạc","Quần thể di tích Cố đô Huế","Khu di tích Óc Eo - Ba Thê","Hang Con Moong"],"answer":0,"explanation":"Ngày 12/7/2025, UNESCO ghi danh Quần thể di tích và danh thắng Yên Tử - Vĩnh Nghiêm - Côn Sơn, Kiếp Bạc là Di sản Văn hóa Thế giới (di sản thế giới thứ 9 của Việt Nam)."},{"id":"XH10","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Nghề thủ công truyền thống nổi tiếng nào của vùng Kinh Bắc (Bắc Ninh) với dòng giấy điệp óng ánh màu tự nhiên đã được UNESCO ghi danh là Di sản văn hóa phi vật thể năm 2025?","options":["Nghề đúc đồng Ngũ Xã","Nghề làm tranh dân gian Đông Hồ","Nghề dệt lụa Vạn Phúc","Nghề làm nón bài thơ"],"answer":1,"explanation":"Năm 2025, Nghề làm tranh dân gian Đông Hồ (Thuận Thành, Bắc Ninh) đã được UNESCO ghi danh vào Danh sách di sản văn hóa phi vật thể cần bảo vệ khẩn cấp; trước đó cuối năm 2024 Lễ hội Vía Bà Chúa Xứ núi Sam (An Giang) được ghi danh Di sản văn hóa phi vật thể đại diện của nhân loại."},{"id":"XH11","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Khởi động","question":"Tuyến đường sắt đô thị (Metro) đầu tiên của TP. Hồ Chí Minh chính thức vận hành thương mại từ ngày 22/12/2024 với chiều dài 19,7 km có lộ trình nào?","options":["Nhổn - Ga Hà Nội","Bến Thành - Tham Lương (Metro số 2)","Cát Linh - Hà Đông","Bến Thành - Suối Tiên (Metro số 1)"],"answer":3,"explanation":"Tuyến Metro số 1 TP.HCM (Bến Thành - Suối Tiên) dài 19,7 km gồm 3 ga ngầm và 11 ga trên cao chính thức vận hành thương mại từ ngày 22/12/2024."},{"id":"XH12","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Dự án Đường sắt tốc độ cao trên trục Bắc - Nam (từ ga Ngọc Hồi, Hà Nội đến ga Thủ Thiêm, TP.HCM dài khoảng 1.541 km) được Quốc hội thông qua chủ trương đầu tư có tốc độ thiết kế bao nhiêu?","options":["350 km/h","250 km/h","200 km/h","160 km/h"],"answer":0,"explanation":"Ngày 30/11/2024, Quốc hội khóa XV thông qua Nghị quyết chủ trương đầu tư Dự án đường sắt tốc độ cao trên trục Bắc - Nam khổ đôi 1.435 mm, điện khí hóa, tốc độ thiết kế 350 km/h."},{"id":"XH13","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Cảng hàng không quốc tế trọng điểm quốc gia có tổng công suất thiết kế hoàn chỉnh 100 triệu hành khách/năm (giai đoạn 1 đạt 25 triệu khách/năm) gắn với Khu kinh tế đặc biệt tại Đồng Nai là sân bay nào?","options":["Cảng HKQT Long Thành","Cảng HKQT Vân Đồn","Cảng HKQT Chu Lai","Cảng HKQT Gia Bình"],"answer":0,"explanation":"Cảng hàng không quốc tế Long Thành (Đồng Nai) có quy mô thiết kế toàn bộ 100 triệu hành khách và 5 triệu tấn hàng hóa/năm; tháng 12/2026 Bộ Chính trị đồng ý chủ trương thành lập Khu kinh tế đặc biệt Long Thành gắn với sân bay này."},{"id":"XH14","category":"nha-nuoc-xh","grade":"Lớp 10","difficulty":"Khởi động","question":"Theo Hiến pháp nước Cộng hòa Xã hội Chủ nghĩa Việt Nam, cơ quan đại biểu cao nhất của Nhân dân và là cơ quan quyền lực nhà nước cao nhất là cơ quan nào?","options":["Tòa án nhân dân tối cao","Chính phủ","Quốc hội","Viện kiểm sát nhân dân tối cao"],"answer":2,"explanation":"Điều 69 Hiến pháp quy định: Quốc hội là cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất của nước Cộng hòa Xã hội Chủ nghĩa Việt Nam, thực hiện quyền lập hiến, lập pháp, quyết định các vấn đề quan trọng của đất nước và giám sát tối cao."},{"id":"XH15","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Khởi động","question":"Ứng dụng định danh điện tử quốc gia trên thiết bị di động do Bộ Công an phát triển, tích hợp thẻ Căn cước, giấy phép lái xe, bảo hiểm y tế và dịch vụ công trực tuyến có tên là gì?","options":["VNeTraffic","VNeID","VssID","eTax Mobile"],"answer":1,"explanation":"VNeID là ứng dụng định danh điện tử quốc gia giúp công dân thực hiện thủ tục hành chính trực tuyến và tích hợp giấy tờ cá nhân trên nền tảng Cơ sở dữ liệu quốc gia về dân cư."},{"id":"XH16","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Theo Luật Trật tự, an toàn giao thông đường bộ có hiệu lực từ ngày 01/01/2025, mỗi giấy phép lái xe được cấp bao nhiêu điểm trong 12 tháng để quản lý việc chấp hành pháp luật giao thông?","options":["15 điểm","10 điểm","12 điểm","20 điểm"],"answer":2,"explanation":"Theo Điều 58 Luật Trật tự, an toàn giao thông đường bộ 2024 (hiệu lực từ 01/01/2025), điểm của giấy phép lái xe gồm 12 điểm; nếu bị trừ hết 12 điểm phải kiểm tra kiến thức pháp luật để phục hồi điểm."},{"id":"XH17","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Khởi động","question":"Tại COP26 và trong Chiến lược quốc gia về biến đổi khí hậu, Việt Nam cam kết đạt mức phát thải ròng bằng '0' (Net Zero) vào năm nào?","options":["Năm 2030","Năm 2050","Năm 2035","Năm 2045"],"answer":1,"explanation":"Việt Nam cam kết mạnh mẽ với cộng đồng quốc tế đưa mức phát thải ròng về '0' (Net Zero) vào năm 2050, thúc đẩy chuyển dịch năng lượng xanh và phát triển bền vững."},{"id":"XH18","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Đường dây 500 kV mạch 3 khánh thành tháng 8/2024 với kỷ lục thi công thần tốc chỉ sau hơn 6 tháng dài khoảng 519 km nối từ Quảng Trạch (Quảng Bình cũ) đến trạm biến áp nào ở miền Bắc?","options":["Hiệp Hòa (Bắc Giang cũ)","Phố Nối (Hưng Yên)","Hòa Bình","Đông Anh (Hà Nội)"],"answer":1,"explanation":"Dự án Đường dây 500 kV mạch 3 kéo dài từ Quảng Trạch đến Phố Nối (Hưng Yên) dài 519 km là công trình trọng điểm bảo đảm an ninh năng lượng quốc gia."},{"id":"XH19","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Về đích","question":"Trong hai trận Chung kết năm thứ 25 (2025) và năm thứ 26 (2026) của chương trình 'Đường lên đỉnh Olympia', hai nhà vô địch Trần Bùi Bảo Khánh và Đoàn Lê Anh Đức cùng đến từ ngôi trường THPT nào?","options":["THPT Chuyên Quốc học - Huế","THPT Chuyên Hà Nội - Amsterdam","THPT Chuyên Hạ Long - Quảng Ninh","THPT Chuyên Phan Bội Châu - Nghệ An"],"answer":1,"explanation":"Trần Bùi Bảo Khánh (Quán quân Olympia năm thứ 25 - 2025) và Đoàn Lê Anh Đức (Quán quân Olympia năm thứ 26 - 2026) đều là học sinh Trường THPT Chuyên Hà Nội - Amsterdam."},{"id":"XH20","category":"nha-nuoc-xh","grade":"Lớp 11","difficulty":"Khởi động","question":"Theo Luật Thanh niên và Bộ luật Dân sự Việt Nam, công dân từ đủ bao nhiêu tuổi trở lên có quyền bầu cử đại biểu Quốc hội và đại biểu Hội đồng nhân dân (và từ đủ bao nhiêu tuổi được ứng cử)?","options":["Đủ 20 tuổi bầu cử, đủ 25 tuổi ứng cử","Đủ 18 tuổi bầu cử, đủ 18 tuổi ứng cử","Đủ 16 tuổi bầu cử, đủ 18 tuổi ứng cử","Đủ 18 tuổi bầu cử, đủ 21 tuổi ứng cử"],"answer":3,"explanation":"Điều 27 Hiến pháp quy định: Công dân đủ 18 tuổi trở lên có quyền bầu cử và đủ 21 tuổi trở lên có quyền ứng cử vào Quốc hội, Hội đồng nhân dân."},{"id":"TO01","category":"toan","grade":"Lớp 10","difficulty":"Khởi động","question":"Trong Toán 10, mệnh đề phủ định của mệnh đề '∀x ∈ ℝ, x² + 1 > 0' là mệnh đề nào sau đây?","options":["∀x ∈ ℝ, x² + 1 < 0","∀x ∈ ℝ, x² + 1 ≤ 0","∃x ∈ ℝ, x² + 1 ≤ 0","∃x ∈ ℝ, x² + 1 < 0"],"answer":2,"explanation":"Phủ định của lượng từ '∀' (với mọi) là '∃' (tồn tại), và phủ định của quan hệ '> 0' là '≤ 0'. Do đó mệnh đề phủ định là: ∃x ∈ ℝ, x² + 1 ≤ 0."},{"id":"TO02","category":"toan","grade":"Lớp 10","difficulty":"Tăng tốc","question":"Cho mẫu số liệu đã sắp xếp không giảm: 2; 4; 6; 8; 10; 12; 14. Khoảng tứ phân vị ΔQ = Q₃ - Q₁ của mẫu số liệu này bằng bao nhiêu?","options":["8","12","10","6"],"answer":0,"explanation":"Mẫu có n = 7 số liệu. Trung vị Q₂ = 8 (số thứ 4). Nửa dưới gồm {2; 4; 6} có Q₁ = 4; nửa trên gồm {10; 12; 14} có Q₃ = 12. Suy ra khoảng tứ phân vị ΔQ = Q₃ - Q₁ = 12 - 4 = 8."},{"id":"TO03","category":"toan","grade":"Lớp 10","difficulty":"Khởi động","question":"Trong mặt phẳng tọa độ Oxy, tâm I và bán kính R của đường tròn (C): (x - 3)² + (y + 4)² = 25 là:","options":["I(-3; 4), R = 5","I(-3; 4), R = 25","I(3; -4), R = 25","I(3; -4), R = 5"],"answer":3,"explanation":"Phương trình đường tròn (x - a)² + (y - b)² = R² có tâm I(a; b) = (3; -4) và bán kính R = √25 = 5."},{"id":"TO04","category":"toan","grade":"Lớp 10","difficulty":"Tăng tốc","question":"Từ 6 chữ số {1, 2, 3, 4, 5, 6} có thể lập được bao nhiêu số tự nhiên gồm 3 chữ số đôi một khác nhau và là số chẵn?","options":["108 số","72 số","120 số","60 số"],"answer":3,"explanation":"Gọi số là abc. Chữ số hàng đơn vị c ∈ {2, 4, 6} có 3 cách chọn. Hai chữ số a, b được chọn và xếp thứ tự từ 5 chữ số còn lại có A⁵₂ = 5 × 4 = 20 cách. Tổng cộng: 3 × 20 = 60 số."},{"id":"TO05","category":"toan","grade":"Lớp 11","difficulty":"Khởi động","question":"Một cấp số cộng (uₙ) có số hạng đầu u₁ = 3 và công sai d = 4. Tổng của 10 số hạng đầu tiên S₁₀ của cấp số cộng này bằng bao nhiêu?","options":["210","230","420","190"],"answer":0,"explanation":"Áp dụng công thức Sₙ = n·[2u₁ + (n - 1)d]/2: S₁₀ = 10·[2·3 + 9·4]/2 = 5·(6 + 36) = 5 × 42 = 210."},{"id":"TO06","category":"toan","grade":"Lớp 11","difficulty":"Khởi động","question":"Giá trị của biểu thức P = log₂(8) + log₃(9) - log₅(1) bằng bao nhiêu?","options":["17","6","4","5"],"answer":3,"explanation":"Ta có log₂(8) = log₂(2³) = 3; log₃(9) = log₃(3²) = 2; log₅(1) = 0. Vậy P = 3 + 2 - 0 = 5."},{"id":"TO07","category":"toan","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Giới hạn L = lim(x→2) [(x² - 4) / (x - 2)] có giá trị bằng bao nhiêu?","options":["2","4","+∞","0"],"answer":1,"explanation":"Với x ≠ 2, ta phân tích (x² - 4)/(x - 2) = (x - 2)(x + 2)/(x - 2) = x + 2. Khi x → 2 thì giới hạn bằng 2 + 2 = 4."},{"id":"TO08","category":"toan","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Cho hình chóp S.ABCD có đáy ABCD là hình vuông cạnh a, cạnh bên SA vuông góc với mặt đáy và SA = a√3. Thể tích khối chóp S.ABCD bằng:","options":["a³√3","(a³√3) / 2","(a³√3) / 3","(a³√3) / 6"],"answer":2,"explanation":"Thể tích khối chóp V = (1/3)·S_đáy·h = (1/3)·a²·(a√3) = (a³√3)/3."},{"id":"TO09","category":"toan","grade":"Lớp 12","difficulty":"Khởi động","question":"Hàm số y = x³ - 3x + 2 đạt cực đại tại điểm nào sau đây?","options":["x = 1","x = 4","x = 0","x = -1"],"answer":3,"explanation":"Ta có y' = 3x² - 3 = 0 ⇔ x = ±1; y'' = 6x. Tại x = -1 thì y''(-1) = -6 < 0 nên hàm số đạt cực đại tại x = -1 (giá trị cực đại y_CĐ = 4)."},{"id":"TO10","category":"toan","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Đồ thị hàm số phân thức y = (x² - x + 1) / (x - 1) có đường tiệm cận xiên là đường thẳng nào?","options":["y = x - 1","y = x + 1","y = x","y = 1"],"answer":2,"explanation":"Chia đa thức: y = [x(x - 1) + 1] / (x - 1) = x + 1/(x - 1). Khi x → ±∞ thì [y - x] = 1/(x - 1) → 0, nên đường thẳng y = x là tiệm cận xiên của đồ thị."},{"id":"TO11","category":"toan","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Giá trị của tích phân I = ∫₀¹ (3x² + 2x) dx bằng bao nhiêu?","options":["2","1","5","3"],"answer":0,"explanation":"Nguyên hàm của (3x² + 2x) là F(x) = x³ + x². Do đó I = F(1) - F(0) = (1³ + 1²) - 0 = 2."},{"id":"TO12","category":"toan","grade":"Lớp 12","difficulty":"Khởi động","question":"Trong không gian Oxyz, vectơ pháp tuyến n⃗ của mặt phẳng (P): 2x - 3y + z - 5 = 0 có tọa độ là:","options":["(-3; 1; -5)","(2; 3; 1)","(2; -3; -5)","(2; -3; 1)"],"answer":3,"explanation":"Mặt phẳng Ax + By + Cz + D = 0 nhận vectơ n⃗ = (A; B; C) = (2; -3; 1) làm một vectơ pháp tuyến."},{"id":"TO13","category":"toan","grade":"Lớp 12","difficulty":"Về đích","question":"[Xác suất có điều kiện - Toán 12 GDPT 2018] Cho hai biến cố A và B với P(B) = 0,5 và P(A ∩ B) = 0,2. Xác suất có điều kiện P(A | B) bằng bao nhiêu?","options":["0,1","0,3","0,7","0,4"],"answer":3,"explanation":"Theo định nghĩa xác suất có điều kiện (chương trình Toán 12 GDPT 2018): P(A | B) = P(A ∩ B) / P(B) = 0,2 / 0,5 = 0,4."},{"id":"TO14","category":"toan","grade":"Lớp 12","difficulty":"Về đích","question":"Một vật chuyển động thẳng có vận tốc v(t) = 6t - 3t² (m/s) với t ≥ 0 (giây). Quãng đường vật đi được từ lúc t = 0 đến khi vật dừng hẳn (t = 2 s) là bao nhiêu mét?","options":["4 m","8 m","2 m","6 m"],"answer":0,"explanation":"Trên đoạn [0; 2], v(t) = 3t(2 - t) ≥ 0. Quãng đường đi được là s = ∫₀² (6t - 3t²) dt = [3t² - t³]₀² = 3·4 - 8 = 12 - 8 = 4 (m)."},{"id":"VL01","category":"vat-li","grade":"Lớp 10","difficulty":"Khởi động","question":"Một vật thả rơi tự do không vận tốc đầu từ độ cao h = 20 m tại nơi có gia tốc trọng trường g = 10 m/s². Thời gian từ lúc thả đến khi vật chạm đất là:","options":["1,41 s","4,0 s","2,0 s","2,82 s"],"answer":2,"explanation":"Từ công thức rơi tự do h = ½·g·t² ⇒ t = √(2h/g) = √(2·20/10) = √4 = 2,0 s."},{"id":"VL02","category":"vat-li","grade":"Lớp 10","difficulty":"Khởi động","question":"Theo định luật III Newton, cặp 'lực và phản lực' khi hai vật tương tác với nhau có đặc điểm nào sau đây?","options":["Cùng đặt vào một vật nên triệt tiêu nhau","Cùng phương, ngược chiều, cùng độ lớn nhưng đặt vào hai vật khác nhau","Cùng phương, cùng chiều, cùng độ lớn","Phản lực luôn xuất hiện chậm hơn lực tác dụng"],"answer":1,"explanation":"Lực và phản lực luôn xuất hiện và mất đi đồng thời, cùng giá, ngược chiều, cùng độ lớn nhưng đặt lên hai vật khác nhau nên KHÔNG cân bằng (không triệt tiêu) nhau."},{"id":"VL03","category":"vat-li","grade":"Lớp 10","difficulty":"Tăng tốc","question":"Một quả bóng khối lượng m = 0,5 kg đang bay với tốc độ v = 10 m/s thì có động năng Wđ bằng bao nhiêu?","options":["2,5 J","50 J","5 J","25 J"],"answer":3,"explanation":"Động năng của quả bóng: Wđ = ½·m·v² = 0,5 × 0,5 × 10² = 25 J."},{"id":"VL04","category":"vat-li","grade":"Lớp 11","difficulty":"Khởi động","question":"Một chất điểm dao động điều hòa theo phương trình x = 6cos(4πt + π/3) (cm, t tính bằng s). Tần số f của dao động là:","options":["4π Hz","4 Hz","2 Hz","0,5 Hz"],"answer":2,"explanation":"Tần số góc ω = 4π rad/s ⇒ tần số f = ω / (2π) = 4π / (2π) = 2 Hz."},{"id":"VL05","category":"vat-li","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Một sóng cơ lan truyền với tốc độ v = 12 m/s và tần số f = 6 Hz. Bước sóng λ của sóng này bằng bao nhiêu?","options":["0,5 m","6 m","2 m","72 m"],"answer":2,"explanation":"Bước sóng λ = v / f = 12 / 6 = 2 m."},{"id":"VL06","category":"vat-li","grade":"Lớp 11","difficulty":"Khởi động","question":"Trong thang sóng điện từ sắp xếp theo chiều BƯỚC SÓNG GIẢM DẦN (tần số tăng dần), thứ tự nào sau đây là đúng?","options":["Tia hồng ngoại → Sóng vô tuyến → Ánh sáng nhìn thấy → Tia X → Tia gamma","Sóng vô tuyến → Tia tử ngoại → Ánh sáng nhìn thấy → Tia hồng ngoại → Tia X","Sóng vô tuyến → Tia hồng ngoại → Ánh sáng nhìn thấy → Tia tử ngoại → Tia X → Tia gamma","Tia gamma → Tia X → Tia tử ngoại → Ánh sáng nhìn thấy → Tia hồng ngoại → Sóng vô tuyến"],"answer":2,"explanation":"Sóng vô tuyến có bước sóng dài nhất (tần số nhỏ nhất), giảm dần qua hồng ngoại, ánh sáng nhìn thấy, tử ngoại, tia X và ngắn nhất là tia gamma (γ)."},{"id":"VL07","category":"vat-li","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Một tụ điện có điện dung C = 20 μF được tích điện ở hiệu điện thế U = 100 V. Năng lượng điện trường dự trữ trong tụ điện bằng:","options":["0,05 J","0,10 J","0,20 J","1,00 J"],"answer":1,"explanation":"Năng lượng tụ điện: W = ½·C·U² = 0,5 × (20 × 10⁻⁶) × 100² = 0,10 J."},{"id":"VL08","category":"vat-li","grade":"Lớp 12","difficulty":"Khởi động","question":"[Vật lí nhiệt 12 - GDPT 2018] Theo định luật I của nhiệt động lực học (ΔU = A + Q), quy ước dấu nào sau đây là ĐÚNG khi hệ nhận nhiệt lượng và thực hiện công ra bên ngoài?","options":["Q < 0 và A < 0","Q > 0 và A > 0","Q > 0 và A < 0","Q < 0 và A > 0"],"answer":2,"explanation":"Trong biểu thức ΔU = A + Q: Q > 0 khi hệ nhận nhiệt lượng, Q < 0 khi hệ truyền nhiệt lượng; A > 0 khi hệ nhận công, A < 0 khi hệ thực hiện công."},{"id":"VL09","category":"vat-li","grade":"Lớp 12","difficulty":"Khởi động","question":"Nhiệt độ sôi của nước tinh khiết ở áp suất tiêu chuẩn 1 atm là 100 °C. Trong thang nhiệt độ tuyệt đối Kelvin (với T(K) = t(°C) + 273,15), nhiệt độ này xấp xỉ bằng:","options":["173,15 K","373,15 K","473,15 K","273,15 K"],"answer":1,"explanation":"T(K) = 100 + 273,15 = 373,15 K (0 °C ứng với 273,15 K)."},{"id":"VL10","category":"vat-li","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Một lượng khí lí tưởng xác định bị nén ĐẲNG NHIỆT từ thể tích 6 lít xuống còn 2 lít. Nếu áp suất ban đầu là 1,5 atm thì áp suất sau khi nén là bao nhiêu?","options":["4,5 atm","6,0 atm","0,5 atm","3,0 atm"],"answer":0,"explanation":"Theo định luật Boyle cho quá trình đẳng nhiệt: p₁V₁ = p₂V₂ ⇒ p₂ = p₁V₁ / V₂ = (1,5 × 6) / 2 = 4,5 atm."},{"id":"VL11","category":"vat-li","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Một đoạn dây dẫn thẳng dài l = 0,5 m mang dòng điện I = 4 A đặt vuông góc với các đường sức của từ trường đều có cảm ứng từ B = 0,2 T. Độ lớn lực từ tác dụng lên đoạn dây là:","options":["0,2 N","0,4 N","0,8 N","2,0 N"],"answer":1,"explanation":"Khi α = 90° (sin 90° = 1), lực từ F = B·I·l·sinα = 0,2 × 4 × 0,5 × 1 = 0,4 N."},{"id":"VL12","category":"vat-li","grade":"Lớp 12","difficulty":"Khởi động","question":"Định luật Lenz (Len-xơ) trong hiện tượng cảm ứng điện từ dùng để xác định yếu tố nào của dòng điện cảm ứng?","options":["Tần số biến thiên của dòng điện","Điện trở suất của dây dẫn","Cường độ hiệu dụng của dòng điện cảm ứng","Chiều của dòng điện cảm ứng"],"answer":3,"explanation":"Định luật Lenz phát biểu: Dòng điện cảm ứng xuất hiện trong mạch kín có chiều sao cho từ trường cảm ứng có tác dụng chống lại sự biến thiên của từ thông ban đầu qua mạch kín."},{"id":"VL13","category":"vat-li","grade":"Lớp 12","difficulty":"Khởi động","question":"Trong hạt nhân nguyên tử Uranium ²³⁵₉₂U có bao nhiêu hạt neutron?","options":["235 neutron","92 neutron","143 neutron","327 neutron"],"answer":2,"explanation":"Hạt nhân ²³⁵₉₂U có số khối A = 235 và số proton Z = 92 ⇒ số neutron N = A - Z = 235 - 92 = 143."},{"id":"VL14","category":"vat-li","grade":"Lớp 12","difficulty":"Về đích","question":"Một chất phóng xạ có chu kì bán rã T = 5 ngày. Ban đầu có m₀ = 80 g chất phóng xạ nguyên chất. Sau 15 ngày, khối lượng chất phóng xạ ĐÃ BỊ PHÂN RÃ là bao nhiêu?","options":["20 g","70 g","60 g","10 g"],"answer":1,"explanation":"Chú ý đề hỏi khối lượng ĐÃ BỊ PHÂN RÃ! Sau t = 15 ngày = 3T, khối lượng còn lại là m = m₀ / 2³ = 80 / 8 = 10 g. Vậy khối lượng đã bị phân rã là Δm = m₀ - m = 80 - 10 = 70 g."},{"id":"HH01","category":"hoa-hoc","grade":"Lớp 10","difficulty":"Khởi động","question":"Nguyên tử nguyên tố Iron (Fe, Z = 26) ở trạng thái cơ bản có cấu hình electron nào sau đây?","options":["[Ar] 4s² 3d⁴","[Ar] 3d⁶ 4s²","[Ar] 3d⁵ 4s¹","[Ar] 3d⁸"],"answer":1,"explanation":"Fe có Z = 26: phân bố năng lượng 1s²2s²2p⁶3s²3p⁶4s²3d⁶, viết theo thứ tự lớp là [Ar] 3d⁶ 4s² (thuộc nguyên tố khối d, nhóm VIIIB, chu kì 4)."},{"id":"HH02","category":"hoa-hoc","grade":"Lớp 10","difficulty":"Khởi động","question":"[Nhiệt hóa học 10 - GDPT 2018] Một phản ứng hóa học có biến thiên enthalpy chuẩn ΔᵣH°₂₉₈ < 0 là phản ứng có đặc điểm gì?","options":["Phản ứng không bao giờ tự xảy ra","Phản ứng tỏa nhiệt ra môi trường xung quanh","Phản ứng không có sự trao đổi năng lượng","Phản ứng thu nhiệt từ môi trường xung quanh"],"answer":1,"explanation":"Khi ΔᵣH°₂₉₈ < 0, tổng enthalpy của sản phẩm nhỏ hơn chất đầu nên phản ứng tỏa nhiệt; ngược lại ΔᵣH°₂₉₈ > 0 là phản ứng thu nhiệt."},{"id":"HH03","category":"hoa-hoc","grade":"Lớp 10","difficulty":"Tăng tốc","question":"Trong phản ứng oxi hóa - khử: Cu + 4HNO₃ (đặc) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O, tỉ lệ số phân tử HNO₃ đóng vai trò chất oxi hóa và số phân tử HNO₃ đóng vai trò môi trường tạo muối là:","options":["1 : 2","1 : 1","2 : 1","1 : 3"],"answer":1,"explanation":"Trong 4 phân tử HNO₃ tham gia phản ứng với 1 nguyên tử Cu: có 2 phân tử bị khử tạo 2NO₂ (vai trò chất oxi hóa) và 2 phân tử tạo muối Cu(NO₃)₂ (vai trò môi trường). Tỉ lệ là 2 : 2 = 1 : 1."},{"id":"HH04","category":"hoa-hoc","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Cho cân bằng tổng hợp ammonia (quy trình Haber-Bosch): N₂(g) + 3H₂(g) ⇌ 2NH₃(g) có ΔᵣH°₂₉₈ = -91,8 kJ. Theo nguyên lí chuyển dịch cân bằng Le Chatelier, để cân bằng chuyển dịch theo chiều thuận (tạo thêm NH₃), cần tác động như thế nào?","options":["Giảm áp suất và giữ nguyên nhiệt độ","Giảm nhiệt độ (vừa phải, có xúc tác) và tăng áp suất chung","Tăng nhiệt độ và thêm chất xúc tác Fe","Tăng nhiệt độ và giảm áp suất chung"],"answer":1,"explanation":"Chiều thuận làm giảm số mol khí (4 mol → 2 mol) và tỏa nhiệt (ΔH < 0). Do đó tăng áp suất và hạ nhiệt độ hợp lí sẽ làm cân bằng dịch chuyển theo chiều thuận (chất xúc tác không làm dịch chuyển cân bằng)."},{"id":"HH05","category":"hoa-hoc","grade":"Lớp 11","difficulty":"Khởi động","question":"Ở 25 °C, dung dịch NaOH có nồng độ 0,01 M (coi phân li hoàn toàn) có giá trị pH bằng bao nhiêu?","options":["pH = 7","pH = 2","pH = 12","pH = 11"],"answer":2,"explanation":"[OH⁻] = 0,01 = 10⁻² M ⇒ pOH = -log(10⁻²) = 2 ⇒ pH = 14 - pOH = 14 - 2 = 12."},{"id":"HH06","category":"hoa-hoc","grade":"Lớp 11","difficulty":"Khởi động","question":"[Danh pháp IUPAC - GDPT 2018] Hydrocarbon mạch nhánh có công thức cấu tạo CH₃-CH(CH₃)-CH₂-CH₃ có tên thay thế chuẩn IUPAC là gì?","options":["3-methylbutane","2-methylbutane","isobutane","2-methylpentane"],"answer":1,"explanation":"Mạch chính dài nhất có 4 nguyên tử carbon (butane), đánh số từ đầu gần nhánh methyl (-CH₃) nhất nên nhóm methyl ở vị trí C2 ⇒ tên thay thế IUPAC là 2-methylbutane."},{"id":"HH07","category":"hoa-hoc","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Thuốc thử dùng để nhận biết các hợp chất aldehyde (như ethanal CH₃CHO) thông qua phản ứng tráng bạc tạo lớp kim loại Ag sáng bóng là:","options":["Thuốc thử Tollens — phức chất [Ag(NH₃)₂]OH","Dung dịch NaOH loãng","Quỳ tím ẩm","Dung dịch NaCl bão hòa"],"answer":0,"explanation":"Aldehyde khử thuốc thử Tollens ([Ag(NH₃)₂]OH đun nóng nhẹ) tạo kết tủa bạc kim loại (Ag) bám trên thành ống nghiệm (phản ứng tráng gương)."},{"id":"HH08","category":"hoa-hoc","grade":"Lớp 12","difficulty":"Khởi động","question":"[Hóa 12 - GDPT 2018] Ester có mùi thơm hoa nhài được tạo bởi phản ứng ester hóa giữa acetic acid (ethanoic acid) và benzyl alcohol có công thức là:","options":["HCOOC₂H₅ (ethyl formate)","CH₃COOCH₂C₆H₅ (benzyl acetate)","CH₃COOCH₂CH₂CH(CH₃)₂ (isoamyl acetate)","CH₃COOC₂H₅ (ethyl acetate)"],"answer":1,"explanation":"Benzyl acetate (CH₃COOCH₂C₆H₅) tạo thành từ CH₃COOH và C₆H₅CH₂OH có mùi thơm hoa nhài; còn isoamyl acetate có mùi chuối chín."},{"id":"HH09","category":"hoa-hoc","grade":"Lớp 12","difficulty":"Khởi động","question":"Trong số các carbohydrate sau đây, chất nào KHÔNG có khả năng tham gia phản ứng tráng bạc với thuốc thử Tollens?","options":["Fructose","Glucose","Maltose","Saccharose"],"answer":3,"explanation":"Saccharose được cấu tạo từ 1 gốc α-glucose và 1 gốc β-fructose liên kết qua C1-O-C2 nên không còn nhóm -OH hemiacetal tự do, không mở vòng tạo nhóm -CHO nên không tráng bạc (Fructose trong môi trường kiềm chuyển hóa thành Glucose nên vẫn tráng bạc)."},{"id":"HH10","category":"hoa-hoc","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Phản ứng màu biuret (tạo phức màu tím đặc trưng với Cu(OH)₂ trong môi trường kiềm) dùng để nhận biết hợp chất có chứa từ mấy liên kết peptide trở lên?","options":["Dipeptide (chỉ có 1 liên kết peptide)","Mọi amine bậc một","Tripeptide trở lên (có từ 2 liên kết peptide trở lên)","Amino acid tự do (0 liên kết peptide)"],"answer":2,"explanation":"Các peptide từ tripeptide trở lên (có ít nhất 2 liên kết -CO-NH-) và protein hòa tan tác dụng với Cu(OH)₂/OH⁻ cho hợp chất phức màu tím (phản ứng màu biuret); dipeptide không có phản ứng này."},{"id":"HH11","category":"hoa-hoc","grade":"Lớp 12","difficulty":"Khởi động","question":"Tơ nylon-6,6 được điều chế bằng phản ứng trùng ngưng giữa hexamethylenediamine và hợp chất nào sau đây?","options":["Caprolactam","Adipic acid — HOOC-(CH₂)₄-COOH","Terephthalic acid — HOOC-C₆H₄-COOH","Acrylonitrile"],"answer":1,"explanation":"Nylon-6,6 có 6 carbon từ hexamethylenediamine H₂N-(CH₂)₆-NH₂ và 6 carbon từ adipic acid HOOC-(CH₂)₄-COOH."},{"id":"HH12","category":"hoa-hoc","grade":"Lớp 12","difficulty":"Tăng tốc","question":"[Pin điện hóa Galvani - Hóa 12 GDPT 2018] Cho thế điện cực chuẩn E°(Zn²⁺/Zn) = -0,76 V và E°(Cu²⁺/Cu) = +0,34 V. Sức điện động chuẩn E°_pin của pin Galvani Zn - Cu bằng:","options":["0,42 V","1,10 V","-1,10 V","0,76 V"],"answer":1,"explanation":"Trong pin Galvani Zn - Cu: Zn là anode (cực âm), Cu là cathode (cực dương). Sức điện động chuẩn: E°_pin = E°_cathode - E°_anode = 0,34 - (-0,76) = 1,10 V."},{"id":"HH13","category":"hoa-hoc","grade":"Lớp 12","difficulty":"Khởi động","question":"Nước cứng vĩnh cửu chứa nhiều ion Ca²⁺, Mg²⁺ đi kèm gốc Cl⁻ và SO₄²⁻. Hóa chất nào sau đây làm mềm được cả nước cứng tạm thời lẫn nước cứng vĩnh cửu?","options":["Dung dịch NaCl","Dung dịch HCl","Đun sôi nước","Dung dịch Na₂CO₃ (soda) hoặc Na₃PO₄"],"answer":3,"explanation":"Ion CO₃²⁻ (trong Na₂CO₃) hoặc PO₄³⁻ (trong Na₃PO₄) kết tủa hoàn toàn Ca²⁺ và Mg²⁺ dưới dạng CaCO₃, MgCO₃ nên làm mềm được mọi loại nước cứng (tạm thời, vĩnh cửu, toàn phần)."},{"id":"HH14","category":"hoa-hoc","grade":"Lớp 12","difficulty":"Về đích","question":"[Phức chất - Chuyên đề mới Hóa 12 GDPT 2018] Trong phức chất [Cu(NH₃)₄]²⁺ (tạo dung dịch màu xanh lam thẫm), nguyên tử trung tâm và số lượng phối tử NH₃ lần lượt là:","options":["Nguyên tử trung tâm Cu²⁺ và 4 phối tử NH₃","Nguyên tử trung tâm Cu⁰ và 2 phối tử NH₃","Nguyên tử trung tâm N³⁻ và 4 phối tử H⁺","Nguyên tử trung tâm NH₃ và 4 phối tử Cu²⁺"],"answer":0,"explanation":"Trong cầu nội [Cu(NH₃)₄]²⁺, cation kim loại chuyển tiếp Cu²⁺ là nguyên tử trung tâm, còn 4 phân tử NH₃ (có cặp electron hóa trị riêng trên N) là 4 phối tử tạo liên kết cho - nhận với Cu²⁺."},{"id":"SH01","category":"sinh-hoc","grade":"Lớp 10","difficulty":"Khởi động","question":"Trong tế bào nhân thực, bào quan nào được ví như 'nhà máy phát điện' chuyên thực hiện hô hấp tế bào tạo phần lớn ATP cung cấp năng lượng cho hoạt động sống?","options":["Ti thể","Lysosome","Bộ máy Golgi","Ribosome"],"answer":0,"explanation":"Ti thể là bào quan có màng kép (màng trong gấp nếp tạo mào chứa hệ enzyme hô hấp) chuyên chuyển hóa năng lượng trong chất hữu cơ thành năng lượng ATP."},{"id":"SH02","category":"sinh-hoc","grade":"Lớp 10","difficulty":"Khởi động","question":"Một tế bào sinh dưỡng của người (2n = 46) tiến hành nguyên phân liên tiếp 3 lần bình thường sẽ tạo ra bao nhiêu tế bào con và mỗi tế bào con có bao nhiêu nhiễm sắc thể?","options":["8 tế bào con, mỗi tế bào có 46 NST","6 tế bào con, mỗi tế bào có 46 NST","8 tế bào con, mỗi tế bào có 23 NST","4 tế bào con, mỗi tế bào có 92 NST"],"answer":0,"explanation":"Qua k = 3 lần nguyên phân tạo 2³ = 8 tế bào con; nguyên phân giữ nguyên bộ nhiễm sắc thể lưỡng bội 2n = 46 của tế bào mẹ."},{"id":"SH03","category":"sinh-hoc","grade":"Lớp 10","difficulty":"Tăng tốc","question":"Vì sao kháng sinh (như penicillin phá hủy thành peptidoglycan) tiêu diệt hiệu quả nhiều loại vi khuẩn nhưng KHÔNG có tác dụng tiêu diệt virus?","options":["Vì virus chưa có cấu tạo tế bào, kí sinh nội bào bắt buộc bên trong tế bào vật chủ","Vì virus có thành tế bào bằng cellulose dày hơn vi khuẩn","Vì virus có kích thước lớn hơn vi khuẩn hàng trăm lần","Vì virus luôn tự tổng hợp ATP độc lập ngoài môi trường"],"answer":0,"explanation":"Virus là thực thể chưa có cấu tạo tế bào (chỉ gồm lõi nucleic acid và vỏ capsid, không có thành tế bào hay ribosome riêng) và sống kí sinh nội bào bắt buộc nên thuốc kháng sinh diệt vi khuẩn không tiêu diệt được virus."},{"id":"SH04","category":"sinh-hoc","grade":"Lớp 11","difficulty":"Khởi động","question":"Động lực chủ yếu quyết định sự vận chuyển dòng mạch gỗ (nước và ion khoáng) từ rễ lên lá ở những cây thân gỗ cao hàng chục mét là gì?","options":["Áp suất thẩm thấu từ lá đẩy ngược lên ngọn","Trọng lực Trái Đất kéo nước đi lên","Sự co bóp của tế bào mạch gỗ sống","Lực kéo do thoát hơi nước ở lá kết hợp lực liên kết giữa các phân tử nước và áp suất rễ"],"answer":3,"explanation":"Mạch gỗ gồm các tế bào chết (quản bào, mạch ống); dòng mạch gỗ đi lên nhờ 3 lực phối hợp: lực kéo do thoát hơi nước ở lá (động lực đầu trên quan trọng nhất), lực liên kết giữa các phân tử nước với nhau/thành mạch và lực đẩy của áp suất rễ."},{"id":"SH05","category":"sinh-hoc","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Ở nhóm thực vật CAM (như xương rồng, dứa, thanh long) thích nghi với điều kiện khô hạn, khí khổng đóng mở và cố định CO₂ theo cơ chế nào để tiết kiệm nước?","options":["Khí khổng đóng suốt cả ngày lẫn đêm","Khí khổng đóng ban ngày để giảm mất nước và mở ban đêm để lấy CO₂","Khí khổng mở ban ngày, đóng hoàn toàn ban đêm","Lấy CO₂ hoàn toàn qua hệ rễ dưới đất"],"answer":1,"explanation":"Thực vật CAM đóng khí khổng vào ban ngày (tránh mất nước dưới nắng nóng) và mở khí khổng vào ban đêm để tiếp nhận CO₂ cố định sơ bộ thành malate, ban ngày tái cố định theo chu trình Calvin."},{"id":"SH06","category":"sinh-hoc","grade":"Lớp 11","difficulty":"Khởi động","question":"Khi nồng độ glucose trong máu người tăng cao sau bữa ăn, tuyến tụy sẽ tiết ra hormone nào để kích thích gan và cơ chuyển hóa glucose thành glycogen dự trữ, giúp hạ đường huyết về mức ổn định?","options":["Adrenaline","Thyroxine","Insulin","Glucagon"],"answer":2,"explanation":"Tế bào β đảo tụy tiết hormone Insulin làm giảm glucose máu (chuyển glucose → glycogen); ngược lại khi đường huyết hạ thấp, tế bào α tiết Glucagon phân giải glycogen → glucose."},{"id":"SH07","category":"sinh-hoc","grade":"Lớp 12","difficulty":"Khởi động","question":"Trong quá trình dịch mã tổng hợp chuỗi polypeptide trên phân tử mRNA, bộ ba mở đầu 5'AUG3' ở sinh vật nhân thực mã hóa cho amino acid nào?","options":["Valine","Formylmethionine","Methionine","Leucine"],"answer":2,"explanation":"Codon mở đầu 5'AUG3' mã hóa cho Methionine ở sinh vật nhân thực (và formylmethionine ở sinh vật nhân sơ). Ba bộ ba kết thúc là 5'UAA3', 5'UAG3', 5'UGA3'."},{"id":"SH08","category":"sinh-hoc","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Theo mô hình điều hòa biểu hiện gene Operon Lac của Jacob và Monod ở vi khuẩn E. coli, khi môi trường CÓ đường lactose thì hiện tượng gì xảy ra?","options":["Protein ức chế bám chặt vào vùng vận hành O làm dừng phiên mã","RNA polymerase phân hủy toàn bộ vùng khởi động P","Gene điều hòa lacI ngừng tổng hợp protein ức chế","Allolactose (đồng phân của lactose) liên kết làm bất hoạt protein ức chế, giải phóng vùng O giúp RNA polymerase phiên mã các gene cấu trúc lacZ, lacY, lacA"],"answer":3,"explanation":"Gene điều hòa lacI luôn tổng hợp protein ức chế; khi có lactose, chất cảm ứng allolactose gắn làm biến đổi cấu hình không gian khiến protein ức chế không bám được vào vùng vận hành O, nhờ đó các gene lacZ, lacY, lacA được phiên mã."},{"id":"SH09","category":"sinh-hoc","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Một phân tử DNA mạch kép có tổng số 3000 nucleotide, trong đó số nucleotide loại Adenine (A) là 600. Số liên kết hydrogen của phân tử DNA này là bao nhiêu?","options":["4200 liên kết","4500 liên kết","3600 liên kết","3900 liên kết"],"answer":3,"explanation":"Ta có 2A + 2G = N = 3000. Với A = T = 600 ⇒ 2G = 3000 - 1200 = 1800 ⇒ G = C = 900. Số liên kết hydrogen H = 2A + 3G = 2·600 + 3·900 = 1200 + 2700 = 3900."},{"id":"SH10","category":"sinh-hoc","grade":"Lớp 12","difficulty":"Khởi động","question":"Hội chứng Down ở người là dạng đột biến số lượng nhiễm sắc thể thuộc thể ba ở cặp nhiễm sắc thể nào?","options":["Một NST giới tính XO (Turner)","Ba NST ở cặp số 21 (2n + 1 = 47)","Ba NST giới tính XXY (Klinefelter)","Ba NST ở cặp số 18 (Edwards)"],"answer":1,"explanation":"Người mắc hội chứng Down có 3 nhiễm sắc thể số 21 trong tế bào sinh dưỡng (thể ba 2n + 1 = 47 NST)."},{"id":"SH11","category":"sinh-hoc","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Một quần thể ngẫu phối đạt trạng thái cân bằng di truyền Hardy - Weinberg có tần số allele A = 0,6 và a = 0,4. Tần số kiểu gene dị hợp tử Aa trong quần thể là:","options":["0,36","0,16","0,24","0,48"],"answer":3,"explanation":"Theo định luật Hardy - Weinberg (p²AA + 2pqAa + q²aa = 1): tần số kiểu gene Aa = 2pq = 2 × 0,6 × 0,4 = 0,48 (48%)."},{"id":"SH12","category":"sinh-hoc","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Theo thuyết tiến hóa tổng hợp hiện đại, nhân tố tiến hóa nào sau đây quy định CHIỀU HƯỚNG tiến hóa thích nghi của quần thể sinh vật?","options":["Phiêu bạt di truyền (các yếu tố ngẫu nhiên)","Chọn lọc tự nhiên","Giao phối không ngẫu nhiên","Đột biến ngẫu nhiên"],"answer":1,"explanation":"Đột biến tạo nguồn nguyên liệu sơ cấp vô hướng, còn chọn lọc tự nhiên sàng lọc các kiểu hình thích nghi nên là nhân tố duy nhất định hướng quá trình tiến hóa thích nghi."},{"id":"SH13","category":"sinh-hoc","grade":"Lớp 12","difficulty":"Khởi động","question":"Trong quần xã sinh vật, mối quan hệ giữa vi khuẩn Rhizobium cố định đạm sống trong nốt sần rễ cây họ Đậu với cây họ Đậu là mối quan hệ sinh thái nào?","options":["Cộng sinh","Kí sinh","Hội sinh","Ức chế - cảm nhiễm"],"answer":0,"explanation":"Vi khuẩn Rhizobium cung cấp đạm (NH₄⁺) cho cây họ Đậu, còn cây họ Đậu cung cấp chất hữu cơ và nơi cư trú cho vi khuẩn; hai loài gắn bó chặt chẽ và cả hai cùng có lợi bắt buộc → quan hệ cộng sinh."},{"id":"TH01","category":"tin-hoc","grade":"Lớp 10","difficulty":"Khởi động","question":"Số nhị phân 110101₂ khi chuyển sang hệ thập phân có giá trị bằng bao nhiêu?","options":["51","53","55","57"],"answer":1,"explanation":"110101₂ = 1·2⁵ + 1·2⁴ + 0·2³ + 1·2² + 0·2¹ + 1·2⁰ = 32 + 16 + 0 + 4 + 0 + 1 = 53."},{"id":"TH02","category":"tin-hoc","grade":"Lớp 10","difficulty":"Khởi động","question":"Trong ngôn ngữ lập trình Python (Tin học 10), đoạn lệnh `s = 0; for i in range(1, 5): s += i; print(s)` sẽ in ra kết quả nào?","options":["5","10","4","15"],"answer":1,"explanation":"Hàm `range(1, 5)` sinh các số nguyên từ 1 đến 4 (không bao gồm 5). Tổng s = 1 + 2 + 3 + 4 = 10."},{"id":"TH03","category":"tin-hoc","grade":"Lớp 10","difficulty":"Tăng tốc","question":"Trong Python, cho danh sách `A = [10, 20, 30, 40, 50]`. Biểu thức cắt lát `A[1:4]` trả về danh sách nào?","options":["[10, 20, 30]","[20, 30, 40]","[10, 20, 30, 40]","[20, 30, 40, 50]"],"answer":1,"explanation":"Python đánh chỉ số từ 0; `A[1:4]` lấy các phần tử có chỉ số 1, 2, 3 (dừng trước 4), tức là `[20, 30, 40]`."},{"id":"TH04","category":"tin-hoc","grade":"Lớp 11","difficulty":"Khởi động","question":"Thuật toán tìm kiếm nhị phân (Binary Search) trên một mảng đã được sắp xếp gồm n phần tử có độ phức tạp thời gian trong trường hợp xấu nhất là:","options":["O(log₂ n)","O(n)","O(n log₂ n)","O(n²)"],"answer":0,"explanation":"Mỗi bước tìm kiếm nhị phân chia đôi miền tìm kiếm nên số phép so sánh tối đa xấp xỉ ⌊log₂ n⌋ + 1, độ phức tạp là O(log₂ n)."},{"id":"TH05","category":"tin-hoc","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Khi dùng thuật toán tìm kiếm nhị phân trên mảng tăng dần gồm 1024 phần tử phân biệt, cần TỐI ĐA bao nhiêu lần chia đôi/so sánh để khẳng định một giá trị có tồn tại hay không?","options":["128 lần","10 hoặc 11 lần","1024 lần","512 lần"],"answer":1,"explanation":"Vì 1024 = 2¹⁰ nên số lần so sánh tối đa của tìm kiếm nhị phân chỉ là log₂(1024) + 1 = 11 lần (rất nhanh so với 1024 lần của tìm kiếm tuần tự)."},{"id":"TH06","category":"tin-hoc","grade":"Lớp 11","difficulty":"Khởi động","question":"Trong mô hình cơ sở dữ liệu quan hệ (Tin học 11), thuộc tính dùng để phân biệt duy nhất mỗi bản ghi (hàng) trong một bảng và không được để trống (NOT NULL) gọi là gì?","options":["Khóa ngoại (Foreign Key)","Chỉ mục phụ","Trường ghi chú","Khóa chính (Primary Key)"],"answer":3,"explanation":"Khóa chính (Primary Key) xác định duy nhất mỗi bản ghi trong bảng; Khóa ngoại (Foreign Key) dùng để liên kết tham chiếu sang khóa chính của bảng khác."},{"id":"TH07","category":"tin-hoc","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Trong ngôn ngữ truy vấn SQL, câu lệnh nào dùng để lấy họ tên học sinh từ bảng `HOC_SINH` có điểm trung bình từ 8.0 trở lên và sắp xếp điểm giảm dần?","options":["GET ho_ten IN HOC_SINH IF diem_tb >= 8.0 SORT DESC;","SELECT ho_ten FROM HOC_SINH HAVING diem_tb >= 8.0 ORDER BY diem_tb ASC;","SELECT ho_ten FROM HOC_SINH WHERE diem_tb >= 8.0 ORDER BY diem_tb DESC;","UPDATE ho_ten FROM HOC_SINH WHERE diem_tb >= 8.0;"],"answer":2,"explanation":"Cú pháp chuẩn SQL: `SELECT <cột> FROM <bảng> WHERE <điều kiện> ORDER BY <cột> DESC;` (DESC = giảm dần, ASC = tăng dần)."},{"id":"TH08","category":"tin-hoc","grade":"Lớp 12","difficulty":"Khởi động","question":"[Tin học 12 - GDPT 2018] Năm 1950, nhà khoa học máy tính nào đã đề xuất 'Phép thử Turing' (Turing Test) để đánh giá khả năng biểu hiện trí thông minh giống con người của máy tính?","options":["Tim Berners-Lee","Alan Turing","Claude Shannon","John von Neumann"],"answer":1,"explanation":"Alan Turing đề xuất Turing Test trong bài báo nổi tiếng 'Computing Machinery and Intelligence' (1950), đặt nền móng cho lĩnh vực Trí tuệ nhân tạo (AI). Thuật ngữ 'Artificial Intelligence' được John McCarthy đưa ra tại Hội nghị Dartmouth năm 1956."},{"id":"TH09","category":"tin-hoc","grade":"Lớp 12","difficulty":"Khởi động","question":"Trong mạng máy tính và Internet, giao thức nào chịu trách nhiệm phân giải tên miền dễ nhớ (như `chinhphu.vn`) thành địa chỉ IP của máy chủ?","options":["DHCP","DNS (Domain Name System)","FTP","SMTP"],"answer":1,"explanation":"DNS (Domain Name System - Hệ thống phân giải tên miền) ánh xạ tên miền sang địa chỉ IP; DHCP cấp phát IP động; SMTP gửi thư điện tử; FTP truyền tệp."},{"id":"TH10","category":"tin-hoc","grade":"Lớp 12","difficulty":"Khởi động","question":"Trong ngôn ngữ đánh dấu siêu văn bản HTML5 (Tin học 12), thẻ nào được sử dụng để tạo một siêu liên kết (hyperlink) dẫn tới địa chỉ trang web khác?","options":["<href a='...'>","<url to='...'>","<link src='...'>","<a href='...'>Văn bản liên kết</a>"],"answer":3,"explanation":"Thẻ `<a>` (anchor) đi kèm thuộc tính `href` được dùng để tạo siêu liên kết trong HTML."},{"id":"TH11","category":"tin-hoc","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Trong CSS (Tin học 12), bộ chọn `#header` và bộ chọn `.card` lần lượt áp dụng kiểu định dạng cho phần tử HTML theo thuộc tính nào?","options":["`#header` chọn toàn bộ trang, `.card` chọn thẻ ảnh","Cả hai đều chọn theo tên thẻ `<header>` và `<card>`","`#header` chọn theo `class='header'`, còn `.card` chọn theo `id='card'`","`#header` chọn theo `id='header'`, còn `.card` chọn theo `class='card'`"],"answer":3,"explanation":"Trong CSS, dấu thăng `#` là bộ chọn định danh duy nhất (`id`), còn dấu chấm `.` là bộ chọn lớp (`class`)."},{"id":"TH12","category":"tin-hoc","grade":"Lớp 12","difficulty":"Về đích","question":"Hình thức tấn công mạng trong đó kẻ xấu giả mạo email, tin nhắn hoặc website của ngân hàng/cơ quan nhà nước để lừa người dùng tự nhập mật khẩu và mã OTP được gọi là gì?","options":["Phishing (Tấn công giả mạo lừa đảo)","DDoS (Từ chối dịch vụ phân tán)","Deface (Thay đổi giao diện)","SQL Injection"],"answer":0,"explanation":"Phishing là hình thức tấn công phi kỹ thuật kết hợp giả mạo giao diện/tin nhắn uy tín nhằm đánh cắp thông tin đăng nhập, mã OTP, dữ liệu cá nhân của nạn nhân."},{"id":"NV01","category":"ngu-van","grade":"Lớp 10","difficulty":"Khởi động","question":"Đoạn trích 'Chiến thắng Mtao Mxây' (Ngữ văn 10) trích từ bộ sử thi anh hùng nổi tiếng 'Đăm Săn' của dân tộc nào ở vùng Tây Nguyên?","options":["Dân tộc Gia-rai","Dân tộc M'nông","Dân tộc Ê-đê","Dân tộc Ba-na"],"answer":2,"explanation":"Sử thi 'Đăm Săn' là kiệt tác sử thi anh hùng của dân tộc Ê-đê ở Tây Nguyên (còn sử thi 'Đẻ đất đẻ nước' là của dân tộc Mường)."},{"id":"NV02","category":"ngu-van","grade":"Lớp 10","difficulty":"Khởi động","question":"Hai câu văn hào sảng 'Đem đại nghĩa để thắng hung tàn / Lấy chí nhân để thay cường bạo' nằm ở phần mở đầu tác phẩm bất hủ nào của Nguyễn Trãi?","options":["Quốc âm thi tập","Ức Trai thi tập","Quân trung từ mệnh tập","Bình Ngô đại cáo (Đại cáo bình Ngô)"],"answer":3,"explanation":"'Đại cáo bình Ngô' do Nguyễn Trãi soạn thảo thay lời Bình Định Vương Lê Lợi đầu năm 1428, được mệnh danh là bản Tuyên ngôn độc lập thứ hai của dân tộc và là áng 'thiên cổ hùng văn'."},{"id":"NV03","category":"ngu-van","grade":"Lớp 10","difficulty":"Tăng tốc","question":"Tập thơ chữ Nôm gồm 254 bài thơ của Đại thi hào Nguyễn Trãi — đặt nền móng cho văn học viết bằng chữ Nôm của dân tộc — có tên là gì?","options":["Bạch Vân quốc ngữ thi","Thanh Hiên thi tập","Quốc âm thi tập","Hồng Đức quốc âm thi tập"],"answer":2,"explanation":"'Quốc âm thi tập' của Nguyễn Trãi là tập thơ chữ Nôm cổ nhất còn lưu truyền nguyên vẹn với 254 bài, sáng tạo thể thơ thất ngôn xen lục ngôn độc đáo."},{"id":"NV04","category":"ngu-van","grade":"Lớp 11","difficulty":"Khởi động","question":"Đại thi hào Nguyễn Du (1765–1820), tác giả kiệt tác 'Đoạn trường tân thanh' (Truyện Kiều) gồm 3.254 câu thơ lục bát, có tên chữ và tên hiệu là gì?","options":["Tên chữ Minh Nông, hiệu Quế Sơn","Tên chữ Tử Trọng, hiệu Cúc Đường","Tên chữ Tố Như, hiệu Thanh Hiên","Tên chữ Ức Trai, hiệu Bạch Vân"],"answer":2,"explanation":"Nguyễn Du tự là Tố Như, hiệu là Thanh Hiên (ngoài ra còn có hiệu Nam Sơn Mộng Khách), được UNESCO vinh danh là Danh nhân văn hóa thế giới."},{"id":"NV05","category":"ngu-van","grade":"Lớp 11","difficulty":"Khởi động","question":"Trong phong trào Thơ mới (1932–1945), nhà thơ nào được Hoài Thanh - Hoài Chân mệnh danh trong cuốn 'Thi nhân Việt Nam' là 'nhà thơ mới nhất trong các nhà thơ mới' với bài thơ 'Vội vàng'?","options":["Huy Cận","Chế Lan Viên","Hàn Mặc Tử","Xuân Diệu"],"answer":3,"explanation":"Xuân Diệu (tác giả 'Vội vàng', 'Đây mùa thu tới' trong tập 'Thơ thơ' 1938) được mệnh danh là 'ông hoàng thơ tình' và là 'nhà thơ mới nhất trong các nhà thơ mới'."},{"id":"NV06","category":"ngu-van","grade":"Lớp 11","difficulty":"Khởi động","question":"Truyện ngắn 'Chí Phèo' của nhà văn Nam Cao (in lần đầu năm 1941) ban đầu có nhan đề gốc do chính tác giả đặt là gì?","options":["Cái lò gạch cũ","Đôi lứa xứng đôi","Làng Vũ Đại ngày ấy","Một bữa no"],"answer":0,"explanation":"Nam Cao đặt tên ban đầu là 'Cái lò gạch cũ'; năm 1941 Nhà xuất bản Đời Mới đổi thành 'Đôi lứa xứng đôi'; đến năm 1946 khi in trong tập 'Luống cày', Nam Cao đổi lại thành 'Chí Phèo'."},{"id":"NV07","category":"ngu-van","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Đoạn trích 'Hạnh phúc của một tang gia' phê phán sâu cay xã hội thượng lưu thành thị giả dối trước 1945 được trích từ tiểu thuyết nào của 'ông vua phóng sự đất Bắc' Vũ Trọng Phụng?","options":["Vỡ đê","Số đỏ","Giông tố","Kỹ nghệ lấy Tây"],"answer":1,"explanation":"'Hạnh phúc của một tang gia' là chương XV của tiểu thuyết trào phúng xuất sắc 'Số đỏ' (1936) của Vũ Trọng Phụng, xoay quanh nhân vật Xuân Tóc Đỏ và đám tang cụ cố Tổ."},{"id":"NV08","category":"ngu-van","grade":"Lớp 12","difficulty":"Khởi động","question":"Mở đầu bản 'Tuyên ngôn Độc lập' đọc ngày 2/9/1945 tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đã trích dẫn hai bản tuyên ngôn nổi tiếng nào của thế giới?","options":["Hiến chương Liên Hợp Quốc và Tuyên ngôn Quốc tế Nhân quyền (1948)","Tuyên ngôn Giải phóng nô lệ (1863) và Hòa ước Versailles","Tuyên ngôn Độc lập của Mỹ (1776) và Tuyên ngôn Nhân quyền và Dân quyền của Cách mạng Pháp (1791)","Tuyên ngôn của Đảng Cộng sản (1848) và Hiến pháp Anh"],"answer":2,"explanation":"Bác Hồ đã khéo léo trích dẫn Tuyên ngôn Độc lập năm 1776 của nước Mỹ và Tuyên ngôn Nhân quyền và Dân quyền năm 1791 của Cách mạng Pháp để khẳng định quyền bình đẳng, tự do của dân tộc Việt Nam bằng lập luận 'gậy ông đập lưng ông'."},{"id":"NV09","category":"ngu-van","grade":"Lớp 12","difficulty":"Khởi động","question":"Bài thơ 'Tây Tiến' (1948) của nhà thơ Quang Dũng ban đầu có tên gọi là gì khi ông sáng tác tại Phù Lưu Chanh?","options":["Chiều biên giới","Đoàn binh Tây Tiến","Mắt người Sơn Tây","Nhớ Tây Tiến"],"answer":3,"explanation":"Bài thơ được Quang Dũng viết tại Phù Lưu Chanh cuối năm 1948 với nhan đề ban đầu là 'Nhớ Tây Tiến', sau khi in trong tập 'Mây đầu ô' (1986) ông rút gọn thành 'Tây Tiến'."},{"id":"NV10","category":"ngu-van","grade":"Lớp 12","difficulty":"Khởi động","question":"Bài thơ 'Sóng' (1967) của nữ sĩ Xuân Quỳnh được sáng tác trong chuyến đi thực tế ở vùng biển nào và in trong tập thơ nào?","options":["Biển Diêm Điền (Thái Bình cũ), in trong tập 'Hoa dọc chiến hào'","Biển Cửa Lò, in trong tập 'Tự hát'","Biển Sầm Sơn, in trong tập 'Gió Lào cát trắng'","Biển Nha Trang, in trong tập 'Lời ru trên mặt đất'"],"answer":0,"explanation":"Xuân Quỳnh sáng tác bài thơ 'Sóng' ngày 29/12/1967 trong chuyến đi thực tế tại vùng biển Diêm Điền và in trong tập 'Hoa dọc chiến hào' (1968)."},{"id":"NV11","category":"ngu-van","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Đoạn trích thơ 'Đất Nước' nổi tiếng với tư tưởng 'Đất Nước của Nhân dân' ('Khi ta lớn lên Đất Nước đã có rồi...') trích từ chương V trường ca nào của nhà thơ Nguyễn Khoa Điềm?","options":["Mặt đường khát vọng","Những người đi tới biển","Trường ca Biển","Đường tới thành phố"],"answer":0,"explanation":"Đoạn trích 'Đất Nước' thuộc phần đầu chương V của bản trường ca 'Mặt đường khát vọng', được Nguyễn Khoa Điềm hoàn thành ở chiến khu Trị - Thiên năm 1971."},{"id":"NV12","category":"ngu-van","grade":"Lớp 12","difficulty":"Khởi động","question":"Vở kịch nói hiện đại giàu tính triết lí nhân sinh 'Hồn Trương Ba, da hàng thịt' (sáng tác năm 1981) là tác phẩm tiêu biểu của nhà viết kịch tài hoa nào?","options":["Nguyễn Huy Tưởng","Học Phi","Xuân Trình","Lưu Quang Vũ"],"answer":3,"explanation":"Lưu Quang Vũ viết 'Hồn Trương Ba, da hàng thịt' năm 1981 (công diễn năm 1984) từ một cốt truyện dân gian, gửi gắm thông điệp sâu sắc về sự thống nhất giữa tâm hồn thanh cao và thể xác, sống chính là mình."},{"id":"NV13","category":"ngu-van","grade":"Lớp 10","difficulty":"Tăng tốc","question":"Trong câu thơ 'Áo chàm đưa buổi phân li / Cầm tay nhau biết nói gì hôm nay' (Việt Bắc - Tố Hữu), hình ảnh 'Áo chàm' sử dụng biện pháp tu từ nào để chỉ đồng bào Việt Bắc?","options":["Ẩn dụ","Nói quá","Nhân hóa","Hoán dụ"],"answer":3,"explanation":"'Áo chàm' là trang phục đặc trưng gắn liền với đồng bào các dân tộc vùng chiến khu Việt Bắc — lấy dấu hiệu của sự vật để gọi tên sự vật có quan hệ gần gũi là biện pháp tu từ HOÁN DỤ."},{"id":"LS01","category":"lich-su","grade":"Lớp 10","difficulty":"Khởi động","question":"Khu đền tháp Mỹ Sơn (Di sản Văn hóa Thế giới tại miền Trung Việt Nam) là thành tựu kiến trúc - điêu khắc tiêu biểu của nền văn minh cổ nào trên đất nước ta?","options":["Văn minh Đại Việt","Văn minh Văn Lang - Âu Lạc","Văn minh Chăm-pa","Văn minh Phù Nam"],"answer":2,"explanation":"Thánh địa Mỹ Sơn là quần thể đền tháp Ấn Độ giáo đặc sắc bậc nhất của nền văn minh Chăm-pa cổ đại (còn văn hóa Óc Eo tiêu biểu cho văn minh Phù Nam ở Nam Bộ)."},{"id":"LS02","category":"lich-su","grade":"Lớp 10","difficulty":"Khởi động","question":"Bốn phát minh kỹ thuật vĩ đại của nền văn minh Trung Hoa thời cổ - trung đại đóng góp to lớn cho nhân loại gồm những phát minh nào?","options":["Giấy papyrus, xe ngựa, bê tông và thuốc súng","Máy hơi nước, la bàn, lịch Dương và chữ cái Latin","Kính thiên văn, kỹ thuật in, đồng hồ cơ và la bàn","Giấy, kỹ thuật in, la bàn và thuốc súng"],"answer":3,"explanation":"'Tứ đại phát minh' nổi tiếng của văn minh Trung Hoa thời cổ - trung đại là: kỹ thuật làm giấy, kỹ thuật in, la bàn và thuốc súng."},{"id":"LS03","category":"lich-su","grade":"Lớp 11","difficulty":"Khởi động","question":"Khởi nghĩa Lam Sơn (1418–1427) đánh đuổi quân Minh xâm lược do Lê Lợi lãnh đạo bùng nổ từ địa danh nào?","options":["Ba Đình (Thanh Hóa)","Tây Sơn thượng đạo","Núi Chí Linh - Lam Sơn (Thanh Hóa)","Yên Thế (Bắc Giang cũ)"],"answer":2,"explanation":"Đầu năm 1418 (Mậu Tuất), Lê Lợi dựng cờ khởi nghĩa tại vùng rừng núi Lam Sơn (Thanh Hóa), tự xưng là Bình Định Vương, mở đầu 10 năm kháng chiến thắng lợi."},{"id":"LS04","category":"lich-su","grade":"Lớp 12","difficulty":"Khởi động","question":"Hội nghị thành lập Đảng Cộng sản Việt Nam đầu năm 1930 do Nguyễn Ái Quốc chủ trì tại Cửu Long (Hương Cảng, Trung Quốc) đã hợp nhất ba tổ chức cộng sản nào?","options":["Tân Việt Cách mạng đảng, Việt Nam Quốc dân đảng và Hội Việt Nam Cách mạng Thanh niên","An Nam Cộng sản đảng, Việt Minh và Thanh niên Tiền phong","Đông Dương Cộng sản đảng, Tâm tâm xã và Đông Kinh nghĩa thục","Đông Dương Cộng sản đảng, An Nam Cộng sản đảng và Đông Dương Cộng sản liên đoàn"],"answer":3,"explanation":"Đầu năm 1930, lãnh tụ Nguyễn Ái Quốc hợp nhất Đông Dương Cộng sản đảng và An Nam Cộng sản đảng (sau đó ngày 24/2/1930 kết nạp thêm Đông Dương Cộng sản liên đoàn) thành một chính đảng duy nhất là Đảng Cộng sản Việt Nam."},{"id":"LS05","category":"lich-su","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Trong Cách mạng tháng Tám năm 1945, bốn tỉnh giành được chính quyền ở tỉnh lị SỚM NHẤT cả nước vào ngày 18/8/1945 là những tỉnh nào?","options":["Nam Định, Thái Bình, Nghệ An, Quảng Ngãi","Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam","Hà Nội, Huế, Sài Gòn, Thái Nguyên","Cao Bằng, Bắc Kạn, Lạng Sơn, Tuyên Quang"],"answer":1,"explanation":"Ngày 18/8/1945, nhân dân 4 tỉnh Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam đã nổi dậy giành chính quyền ở tỉnh lị sớm nhất trong cả nước; Hà Nội giành chính quyền ngày 19/8, Huế ngày 23/8, Sài Gòn ngày 25/8."},{"id":"LS06","category":"lich-su","grade":"Lớp 12","difficulty":"Khởi động","question":"Chiến dịch Điện Biên Phủ năm 1954 diễn ra trong 56 ngày đêm (từ 13/3 đến 7/5/1954) gắn liền với quyết định lịch sử chuyển phương châm tác chiến của Đại tướng Võ Nguyên Giáp từ 'đánh nhanh, giải quyết nhanh' sang phương châm nào?","options":["Thần tốc, táo bạo, bất ngờ","Đánh du kích, bao vây lâu dài","Đánh chắc, tiến chắc","Đánh điểm, diệt viện"],"answer":2,"explanation":"Quyết định lịch sử chuyển từ 'đánh nhanh, giải quyết nhanh' sang 'đánh chắc, tiến chắc' của Đại tướng Võ Nguyên Giáp là nhân tố then chốt đưa Chiến dịch Điện Biên Phủ đến toàn thắng ngày 7/5/1954."},{"id":"LS07","category":"lich-su","grade":"Lớp 12","difficulty":"Khởi động","question":"Hiệp định Giơ-ne-vơ về chấm dứt chiến tranh, lập lại hòa bình ở Đông Dương được ký kết vào ngày tháng năm nào?","options":["27/01/1973","07/05/1954","10/10/1954","21/07/1954"],"answer":3,"explanation":"Hiệp định Giơ-ne-vơ được ký kết ngày 21/7/1954, buộc Pháp và các nước tham dự cam kết tôn trọng độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Việt Nam, Lào, Campuchia."},{"id":"LS08","category":"lich-su","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Cuộc chiến đấu 12 ngày đêm cuối tháng 12/1972 của quân dân miền Bắc đánh bại cuộc tập kích đường không chiến lược bằng máy bay B-52 của Mỹ tại Hà Nội, Hải Phòng được thế giới mệnh danh là gì?","options":["Chiến dịch Đường 9 - Nam Lào","Phong trào Đồng khởi","Chiến thắng Vạn Tường","Trận 'Điện Biên Phủ trên không'"],"answer":3,"explanation":"Chiến thắng 'Điện Biên Phủ trên không' (18–29/12/1972) đã đập tan uy thế không lực B-52 của Mỹ, buộc Mỹ phải ký Hiệp định Paris ngày 27/1/1973 về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam."},{"id":"LS09","category":"lich-su","grade":"Lớp 12","difficulty":"Khởi động","question":"Trong cuộc Tổng tiến công và nổi dậy Xuân 1975, ba chiến dịch lớn nối tiếp nhau đưa đến thắng lợi hoàn toàn ngày 30/4/1975 theo đúng thứ tự là:","options":["Chiến dịch Huế - Đà Nẵng → Chiến dịch Tây Nguyên → Chiến dịch Hồ Chí Minh","Chiến dịch Biên giới → Chiến dịch Tây Nguyên → Chiến dịch Hồ Chí Minh","Chiến dịch Tây Nguyên → Chiến dịch Huế - Đà Nẵng → Chiến dịch Hồ Chí Minh","Chiến dịch Phước Long → Chiến dịch Quảng Trị → Chiến dịch Hồ Chí Minh"],"answer":2,"explanation":"Tổng tiến công và nổi dậy Xuân 1975 trải qua 3 đòn tiến công chiến lược liên tiếp: Chiến dịch Tây Nguyên (4/3–24/3) → Chiến dịch Huế - Đà Nẵng (21/3–29/3) → Chiến dịch Hồ Chí Minh lịch sử (26/4–30/4/1975)."},{"id":"LS10","category":"lich-su","grade":"Lớp 12","difficulty":"Khởi động","question":"Đường lối Đổi mới toàn diện đất nước (xóa bỏ cơ chế tập trung quan liêu bao cấp, phát triển kinh tế hàng hóa nhiều thành phần) được đề ra tại Đại hội đại biểu toàn quốc lần thứ mấy của Đảng (tháng 12/1986)?","options":["Đại hội V (1982)","Đại hội IV (1976)","Đại hội VI (1986)","Đại hội VII (1991)"],"answer":2,"explanation":"Đại hội VI của Đảng (tháng 12/1986) khởi xướng công cuộc Đổi mới toàn diện đất nước, mở ra bước ngoặt lịch sử cho sự phát triển của Việt Nam hiện đại."},{"id":"LS11","category":"lich-su","grade":"Lớp 12","difficulty":"Khởi động","question":"Hội nghị I-an-ta (tháng 2/1945) với sự tham dự của nguyên thủ ba cường quốc Liên Xô, Mỹ, Anh đã quyết định thành lập tổ chức quốc tế nào nhằm duy trì hòa bình và an ninh thế giới?","options":["Tổ chức Liên Hợp Quốc (UN)","Liên minh châu Âu (EU)","Hội Quốc Liên","Khối NATO"],"answer":0,"explanation":"Hội nghị I-an-ta (2/1945) thống nhất thành lập Liên Hợp Quốc; Hiến chương Liên Hợp Quốc chính thức có hiệu lực ngày 24/10/1945 (Việt Nam gia nhập Liên Hợp Quốc ngày 20/9/1977)."},{"id":"LS12","category":"lich-su","grade":"Lớp 12","difficulty":"Khởi động","question":"Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập ngày 08/08/1967 tại Băng Cốc và Việt Nam chính thức gia nhập trở thành thành viên thứ 7 của ASEAN vào năm nào?","options":["Năm 2007","Năm 1997","Năm 1995","Năm 1991"],"answer":2,"explanation":"Ngày 28/7/1995, Việt Nam chính thức trở thành thành viên thứ 7 của ASEAN (năm 2007 Việt Nam gia nhập WTO)."},{"id":"LS13","category":"lich-su","grade":"Lớp 12","difficulty":"Về đích","question":"Tháng 12/1989, tại cuộc gặp không chính thức trên đảo Man-ta (Địa Trung Hải), nguyên thủ hai siêu cường nào đã tuyên bố chấm dứt Chiến tranh lạnh?","options":["Mỹ và Trung Quốc","Anh và Pháp","Liên Xô (M. Goóc-ba-chốp) và Mỹ (G. Bu-sơ)","Liên Xô và Đức"],"answer":2,"explanation":"Tháng 12/1989 tại đảo Malta, Tổng Bí thư ĐCS Liên Xô M. Gorbachev và Tổng thống Mỹ G. H. W. Bush chính thức tuyên bố chấm dứt Chiến tranh lạnh kéo dài hơn 4 thập kỷ."},{"id":"DL01","category":"dia-li","grade":"Lớp 10","difficulty":"Khởi động","question":"Ở bán cầu Bắc của Trái Đất, dưới tác động của lực Coriolis (sinh ra do chuyển động tự quay quanh trục của Trái Đất), các vật chuyển động theo phương ngang bị lệch về phía nào so với hướng chuyển động ban đầu?","options":["Không bị lệch hướng","Luôn lệch thẳng về cực Nam","Lệch về bên phải","Lệch về bên trái"],"answer":2,"explanation":"Theo hệ quả chuyển động tự quay của Trái Đất, nhìn xuôi theo chiều chuyển động, lực Coriolis làm vật lệch về bên PHẢI ở bán cầu Bắc và lệch về bên TRÁI ở bán cầu Nam."},{"id":"DL02","category":"dia-li","grade":"Lớp 10","difficulty":"Khởi động","question":"Tầng khí quyển nào nằm sát mặt đất nhất, tập trung tới khoảng 80% khối lượng không khí, hầu hết hơi nước và là nơi diễn ra mọi hiện tượng mây, mưa, sấm, chớp?","options":["Tầng đối lưu","Tầng giữa","Tầng nhiệt","Tầng bình lưu"],"answer":0,"explanation":"Tầng đối lưu nằm sát mặt đất (độ cao trung bình 8–16 km), nơi xảy ra các hiện tượng thời tiết; còn tầng bình lưu ở phía trên chứa lớp ozone hấp thụ tia tử ngoại."},{"id":"DL03","category":"dia-li","grade":"Lớp 11","difficulty":"Khởi động","question":"Bốn trụ cột tự do lưu thông trong Thị trường chung châu Âu của Liên minh châu Âu (EU) bao gồm tự do lưu thông những yếu tố nào?","options":["Ngôn ngữ, tiền tệ, quân đội và luật hình sự","Vũ khí, tài nguyên, thuế quan và biên giới","Hàng hóa, con người, dịch vụ và tiền vốn","Nông sản, dầu mỏ, vàng và bất động sản"],"answer":2,"explanation":"Thị trường chung châu Âu đảm bảo '4 tự do lưu thông': tự do di chuyển hàng hóa, con người, dịch vụ và tiền vốn giữa các nước thành viên EU."},{"id":"DL04","category":"dia-li","grade":"Lớp 11","difficulty":"Khởi động","question":"Quần đảo Nhật Bản nằm trên vành đai lửa Thái Bình Dương chủ yếu bao gồm 4 đảo lớn theo thứ tự từ Bắc xuống Nam là:","options":["Hôn-su, Hô-cai-đô, Kiu-xiu, Xi-cô-cư","Ô-ki-na-oa, Hôn-su, Hô-cai-đô, Kiu-xiu","Hô-cai-đô, Hôn-su, Xi-cô-cư, Kiu-xiu","Kiu-xiu, Xi-cô-cư, Hôn-su, Hô-cai-đô"],"answer":2,"explanation":"Bốn đảo lớn nhất của Nhật Bản xếp từ Bắc xuống Nam là: Hokkaido → Honshu (đảo lớn nhất, nơi có thủ đô Tokyo) → Shikoku → Kyushu."},{"id":"DL05","category":"dia-li","grade":"Lớp 12","difficulty":"Khởi động","question":"Theo Công ước của Liên Hợp Quốc về Luật Biển năm 1982 (UNCLOS 1982), vùng đặc quyền kinh tế (EEZ) của Việt Nam trên Biển Đông có chiều rộng bao nhiêu hải lí tính từ đường cơ sở ra phía biển?","options":["24 hải lí","200 hải lí","350 hải lí","12 hải lí"],"answer":1,"explanation":"Theo UNCLOS 1982: Lãnh hải rộng 12 hải lí; Vùng tiếp giáp lãnh hải rộng 12 hải lí tiếp theo (24 hải lí từ đường cơ sở); Vùng đặc quyền kinh tế rộng 200 hải lí tính từ đường cơ sở."},{"id":"DL06","category":"dia-li","grade":"Lớp 12","difficulty":"Khởi động","question":"Trên đất liền, đường biên giới quốc gia dài nhất của Việt Nam (dài khoảng 2.100 km) tiếp giáp với quốc gia láng giềng nào?","options":["Campuchia","Lào","Trung Quốc","Thái Lan"],"answer":1,"explanation":"Trên đất liền, Việt Nam giáp Lào (dài nhất, khoảng 2.100 km), Trung Quốc (khoảng 1.400 km) và Campuchia (khoảng 1.100 km)."},{"id":"DL07","category":"dia-li","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Vào đầu mùa hạ, khối khí nhiệt đới ẩm từ Bắc Ấn Độ Dương (vịnh Bengal) thổi theo hướng Tây Nam vượt qua dãy Trường Sơn và các dãy núi biên giới Việt - Lào gây ra hiện tượng thời tiết gì cho đồng bằng ven biển Trung Bộ?","options":["Gió phơn Tây Nam khô nóng (gió Lào)","Rét đậm, rét hại và sương muối","Bão nhiệt đới dồn dập","Mưa phùn ẩm ướt kéo dài"],"answer":0,"explanation":"Khối khí Bắc Ấn Độ Dương trút hết mưa ở sườn Tây dãy Trường Sơn, khi vượt đỉnh núi tràn xuống sườn Đông bị biến tính trở nên khô và nóng dữ dội (hiệu ứng phơn / gió Lào) ở ven biển Trung Bộ và nam Tây Bắc."},{"id":"DL08","category":"dia-li","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Ranh giới tự nhiên quan trọng phân chia hai miền khí hậu phía Bắc (có mùa đông lạnh) và miền khí hậu phía Nam (nóng quanh năm) ở nước ta là dãy núi nào?","options":["Dãy Hoàng Liên Sơn","Dãy Bạch Mã","Dãy Con Voi","Dãy Hoành Sơn"],"answer":1,"explanation":"Dãy núi Bạch Mã (khoảng vĩ tuyến 16°B, nằm giữa Huế và Đà Nẵng) chắn gió mùa Đông Bắc suy yếu, là ranh giới phân hóa thiên nhiên theo chiều Bắc - Nam của nước ta."},{"id":"DL09","category":"dia-li","grade":"Lớp 12","difficulty":"Khởi động","question":"Đỉnh núi Fansipan cao 3.143 m — được mệnh danh là 'Nóc nhà Đông Dương' — thuộc dãy núi nào và có hướng địa hình chính là hướng gì?","options":["Dãy Trường Sơn Nam, hướng vòng cung","Dãy Đông Triều, hướng Đông Bắc - Tây Nam","Dãy Hoàng Liên Sơn, hướng Tây Bắc - Đông Nam","Dãy Ngân Sơn, hướng vòng cung"],"answer":2,"explanation":"Đỉnh Fansipan (3.143 m) nằm trên dãy Hoàng Liên Sơn đồ sộ chạy theo hướng Tây Bắc - Đông Nam (còn 4 cánh cung lớn vùng Đông Bắc là Sông Gâm, Ngân Sơn, Bắc Sơn, Đông Triều)."},{"id":"DL10","category":"dia-li","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Loại đất đặc trưng chiếm tỷ lệ diện tích lớn ở vùng đồi núi Tây Nguyên (hình thành trên đá mẹ badan), rất màu mỡ và thích hợp trồng cây công nghiệp lâu năm như cà phê, cao su, hồ tiêu là:","options":["Đất feralit đỏ nâu trên đá badan","Đất phù sa ngọt","Đất xám trên phù sa cổ","Đất phèn"],"answer":0,"explanation":"Tây Nguyên có diện tích bề mặt cao nguyên xếp tầng phủ đất đỏ badan (feralit trên đá badan) tầng phong hóa dày, giàu dinh dưỡng bậc nhất cả nước cho cây công nghiệp nhiệt đới."},{"id":"DL11","category":"dia-li","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Vùng Đồng bằng sông Cửu Long đứng đầu cả nước về sản xuất lúa gạo, thủy sản và cây ăn quả, nhưng về mùa khô đang đối mặt gay gắt nhất với thách thức tự nhiên nào?","options":["Lũ quét và sạt lở núi đá","Băng giá và sương muối trên diện rộng","Xâm nhập mặn sâu vào nội đồng và thiếu nước ngọt","Động đất cường độ mạnh"],"answer":2,"explanation":"Do địa hình thấp phẳng, ba mặt giáp biển, mạng lưới sông ngòi chằng chịt kết hợp tác động của biến đổi khí hậu/nước biển dâng và suy giảm dòng chảy thượng nguồn Mê Công, xâm nhập mặn mùa khô là thách thức lớn nhất ở ĐBSCL."},{"id":"DL12","category":"dia-li","grade":"Lớp 12","difficulty":"Khởi động","question":"Hai quần đảo tiền tiêu thiêng liêng thuộc chủ quyền không thể tranh cãi của Việt Nam trên Biển Đông là:","options":["Quần đảo Côn Đảo và quần đảo Nam Du","Quần đảo Cát Bà và quần đảo Cô Tô","Quần đảo Bà Lụa và quần đảo Hải Tặc","Quần đảo Hoàng Sa và quần đảo Trường Sa"],"answer":3,"explanation":"Quần đảo Hoàng Sa và quần đảo Trường Sa là hai quần đảo xa bờ thuộc chủ quyền lịch sử, pháp lý của Việt Nam với đầy đủ bằng chứng Châu bản, Mộc bản triều Nguyễn và luật pháp quốc tế."},{"id":"DL13","category":"dia-li","grade":"Lớp 12","difficulty":"Về đích","question":"Vì sao sông ngòi khu vực Duyên hải miền Trung nước ta có đặc điểm chung là ngắn, dốc, lũ lên rất nhanh và rút cũng nhanh?","options":["Do địa hình toàn bộ là đồng bằng châu thổ rộng lớn bằng phẳng","Do lãnh thổ hẹp ngang, dãy Trường Sơn ăn lan sát ra biển kết hợp mưa lớn tập trung vào thu - đông","Do không chịu ảnh hưởng của bão và áp thấp nhiệt đới","Do băng tuyết từ thượng nguồn tan chảy quanh năm"],"answer":1,"explanation":"Lãnh thổ miền Trung hẹp ngang, núi cao phía Tây ăn lan sát biển phía Đông làm lòng sông ngắn và độ dốc lớn; khi có mưa bão lớn tập trung vào mùa thu - đông, nước dồn xuống rất nhanh gây lũ lên nhanh."},{"id":"TA01","category":"tieng-anh","grade":"Lớp 10","difficulty":"Khởi động","question":"Choose the correct option: 'While my brother _______ for the Olympia quiz last night, the power suddenly went out.'","options":["is studying","studied","was studying","has studied"],"answer":2,"explanation":"Hành động đang diễn ra tại một thời điểm trong quá khứ dùng Past Continuous (`was studying`), hành động xen ngang đột ngột dùng Past Simple (`went out`)."},{"id":"TA02","category":"tieng-anh","grade":"Lớp 10","difficulty":"Khởi động","question":"Choose the correct passive form: 'UNESCO recognized Yen Tu - Vinh Nghiem - Con Son, Kiep Bac as a World Heritage Site in 2025.' → 'Yen Tu - Vinh Nghiem - Con Son, Kiep Bac _______ as a World Heritage Site by UNESCO in 2025.'","options":["has recognized","is recognized","were recognizing","was recognized"],"answer":3,"explanation":"Câu bị động ở thì quá khứ đơn (in 2025) với chủ ngữ tên quần thể số ít: `was + V3/ed` (`was recognized`)."},{"id":"TA03","category":"tieng-anh","grade":"Lớp 10","difficulty":"Khởi động","question":"Choose the best word to complete the sentence: 'Switching to renewable energy helps _______ our carbon footprint and protect the environment.'","options":["reduce","increase","extend","pollute"],"answer":0,"explanation":"Cụm từ cố định (collocation) chủ đề Môi trường Tiếng Anh 10 (Unit 2 - Humans and the Environment): `reduce one's carbon footprint` (giảm dấu chân carbon / lượng khí thải carbon)."},{"id":"TA04","category":"tieng-anh","grade":"Lớp 11","difficulty":"Khởi động","question":"[Cleft Sentence - Tiếng Anh 11 Global Success] Choose the correct option: 'It was Nguyen Hien _______ became the youngest Trang Nguyen in Vietnamese history at the age of 13.'","options":["whom","who","which","whose"],"answer":1,"explanation":"Cấu trúc câu chẻ (Cleft sentence) nhấn mạnh chủ ngữ chỉ người: `It + is/was + Subject (person) + who/that + V...`."},{"id":"TA05","category":"tieng-anh","grade":"Lớp 11","difficulty":"Tăng tốc","question":"[Perfect Participle Clause - Tiếng Anh 11] '_______ all the required courses with flying colors, Lan felt confident about applying for the scholarship.'","options":["Having completed","Completed","To be completed","Completing"],"answer":0,"explanation":"Mệnh đề phân từ hoàn thành `Having + V3/ed` (`Having completed`) dùng khi hai mệnh đề cùng chủ ngữ (`Lan`) để nhấn mạnh hành động đã hoàn tất trước một hành động khác trong quá khứ."},{"id":"TA06","category":"tieng-anh","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Choose the correct phrasal verb: 'Teenagers should learn how to _______ peer pressure and make responsible decisions.'","options":["give in","run out of","look down on","stand up to"],"answer":3,"explanation":"`Stand up to (peer pressure/bullying)` (Tiếng Anh 11 - Social Issues) có nghĩa là dũng cảm đối diện, chống lại áp lực đồng trang lứa (còn `give in to` là nhượng bộ)."},{"id":"TA07","category":"tieng-anh","grade":"Lớp 11","difficulty":"Khởi động","question":"Choose the correct word: 'Preserving _______ cultural heritage such as Quan Ho folk songs and Dong Ho paintings is every citizen's responsibility.'","options":["artificial","temporary","disposable","intangible"],"answer":3,"explanation":"`Intangible cultural heritage` là Di sản văn hóa phi vật thể (đối lập với `tangible cultural heritage` - Di sản văn hóa vật thể)."},{"id":"TA08","category":"tieng-anh","grade":"Lớp 12","difficulty":"Tăng tốc","question":"[Inversion - Tiếng Anh 12] Choose the correct option: 'Hardly _______ the MC finished reading the Olympia question when Minh pressed the bell.'","options":["was","had","did","has"],"answer":1,"explanation":"Cấu trúc đảo ngữ: `Hardly/Scarcely + had + S + V3/ed + when + S + V2/ed` (Vừa mới... thì...)."},{"id":"TA09","category":"tieng-anh","grade":"Lớp 12","difficulty":"Tăng tốc","question":"[Double Comparatives - Tiếng Anh 12 Global Success] '_______ technology advances, _______ important lifelong learning becomes in the modern workplace.'","options":["The more fast / the most","The faster / the more","The fastest / the most","Faster / more"],"answer":1,"explanation":"So sánh kép (Càng... càng...): `The + comparative + S + V, the + comparative + S + V` → `The faster..., the more important...`."},{"id":"TA10","category":"tieng-anh","grade":"Lớp 12","difficulty":"Tăng tốc","question":"[Conditional Type 3 Inversion] '_______ for your timely reminder, I would have missed the registration deadline for the national exam.'","options":["If it wasn't","Had it not been","Should it not be","Were it not"],"answer":1,"explanation":"Đảo ngữ câu điều kiện loại 3 (trái với quá khứ, vế chính có `would have missed`): `Had it not been for + Noun` (= `If it hadn't been for...` / `But for...`: Nếu không nhờ có...)."},{"id":"TA11","category":"tieng-anh","grade":"Lớp 12","difficulty":"Khởi động","question":"[Causative Form - Tiếng Anh 12 Unit AI] 'We had an AI virtual assistant _______ our study schedule for the final exam.'","options":["organized","organize","organizing","to organize"],"answer":1,"explanation":"Thể sai khiến chủ động với `have`: `have + somebody/something + V(bare-infinitive)` → `had an AI virtual assistant organize...` (còn `get + O + to V`, bị động là `have/get + something + V3/ed`)."},{"id":"TA12","category":"tieng-anh","grade":"Lớp 12","difficulty":"Tăng tốc","question":"What does the idiom 'pass with flying colors' mean in: 'After months of thorough revision, Minh passed the graduation exam with flying colors'?","options":["Barely pass by luck","Fail the exam completely","Pass with a very high score and great success","Paint colorful pictures in the exam room"],"answer":2,"explanation":"Thành ngữ `pass with flying colors` nghĩa là thi đỗ / vượt qua kỳ thi một cách xuất sắc, điểm cao rực rỡ."},{"id":"TA13","category":"tieng-anh","grade":"Lớp 12","difficulty":"Về đích","question":"Choose the word whose primary stress position DIFFERS from that of the other three words:","options":["dynasty ('dy-nas-ty)","committee (com-'mit-tee)","candidate ('can-di-date)","heritage ('he-ri-tage)"],"answer":1,"explanation":"`heritage` (nhấn âm 1), `dynasty` (nhấn âm 1), `candidate` (nhấn âm 1); riêng `committee` /kəˈmɪti/ nhấn trọng âm ở âm tiết thứ 2."},{"id":"TD19","category":"trieu-dai","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Tác phẩm quân sự kinh điển 'Binh thư yếu lược' và lời hịch bất hủ 'Hịch tướng sĩ' (Dụ chư tỳ tướng hịch văn) gắn liền với tên tuổi vị anh hùng dân tộc nào thời nhà Trần?","options":["Hoài Văn Hầu Trần Quốc Toản","Hưng Đạo Đại Vương Trần Quốc Tuấn","Trần Thủ Độ","Chiêu Minh Vương Trần Quang Khải"],"answer":1,"explanation":"Quốc công Tiết chế Hưng Đạo Đại Vương Trần Quốc Tuấn (1228–1300) đã biên soạn 'Binh thư yếu lược' và viết 'Hịch tướng sĩ' khích lệ tinh thần quyết chiến chống quân Nguyên - Mông."},{"id":"TN16","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Vị nhà bác học lỗi lạc thế kỷ XVIII (đỗ Bảng nhãn năm 1752 — đỗ đầu cả Hương, Hội, Đình) để lại những công trình đồ sộ như 'Vân đài loại ngữ', 'Phủ biên tạp lục', 'Kiến văn tiểu lục' là ai?","options":["Phan Huy Chú","Ngô Thì Nhậm","Trương Hán Siêu","Lê Quý Đôn"],"answer":3,"explanation":"Nhà bác học Lê Quý Đôn (1726–1784, quê Hưng Hà, Thái Bình cũ) đỗ Tam nguyên Bảng nhãn năm 1752 (khoa này không lấy Trạng nguyên), tác giả 'Phủ biên tạp lục' ghi chép quý giá về Hoàng Sa, Trường Sa."},{"id":"XH21","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Khởi động","question":"Ngày Pháp luật nước Cộng hòa Xã hội Chủ nghĩa Việt Nam được tổ chức hằng năm vào ngày nào để tôn vinh Hiến pháp và pháp luật?","options":["Ngày 19 tháng 8","Ngày 22 tháng 12","Ngày 02 tháng 9","Ngày 09 tháng 11"],"answer":3,"explanation":"Ngày 09/11 hằng năm (kỷ niệm ngày thông qua bản Hiến pháp đầu tiên của nước ta - Hiến pháp ngày 09/11/1946) là Ngày Pháp luật Việt Nam."},{"id":"XH22","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Lễ hội Vía Bà Chúa Xứ núi Sam được UNESCO ghi danh là Di sản văn hóa phi vật thể đại diện của nhân loại cuối năm 2024 gắn liền với tỉnh nào thuộc vùng Đồng bằng sông Cửu Long?","options":["Tỉnh An Giang","Tỉnh Cà Mau","Tỉnh Vĩnh Long","Tỉnh Đồng Tháp"],"answer":0,"explanation":"Lễ hội Vía Bà Chúa Xứ núi Sam (Châu Đốc, tỉnh An Giang) được UNESCO chính thức ghi danh vào tháng 12/2024."},{"id":"TO15","category":"toan","grade":"Lớp 11","difficulty":"Khởi động","question":"Tập giá trị của hàm số lượng giác y = 3sin(2x) - 1 trên tập số thực ℝ là đoạn nào sau đây?","options":["[-2; 4]","[-1; 1]","[-4; 2]","[-3; 3]"],"answer":2,"explanation":"Vì -1 ≤ sin(2x) ≤ 1 ∀x ∈ ℝ nên -3 ≤ 3sin(2x) ≤ 3 ⇒ -4 ≤ 3sin(2x) - 1 ≤ 2. Tập giá trị là [-4; 2]."},{"id":"VL15","category":"vat-li","grade":"Lớp 10","difficulty":"Tăng tốc","question":"Một viên bi khối lượng m₁ = 2 kg chuyển động với vận tốc 3 m/s đến va chạm mềm (dính vào nhau) với viên bi m₂ = 1 kg đang đứng yên trên mặt phẳng nhẵn nằm ngang. Vận tốc của hai viên bi ngay sau va chạm là:","options":["2,0 m/s","3,0 m/s","1,0 m/s","1,5 m/s"],"answer":0,"explanation":"Áp dụng định luật bảo toàn động lượng cho va chạm mềm: m₁v₁ = (m₁ + m₂)V ⇒ V = (2 × 3) / (2 + 1) = 6 / 3 = 2,0 m/s."},{"id":"HH15","category":"hoa-hoc","grade":"Lớp 11","difficulty":"Khởi động","question":"[Danh pháp Hóa 11 - GDPT 2018] Đốt cháy hoàn toàn một alkane mạch hở luôn thu được số mol H₂O và số mol CO₂ thỏa mãn mối quan hệ nào?","options":["n(H₂O) = n(CO₂)","n(H₂O) > n(CO₂) và n(alkane) = n(H₂O) - n(CO₂)","n(CO₂) = 2·n(H₂O)","n(H₂O) < n(CO₂)"],"answer":1,"explanation":"Alkane mạch hở có công thức chung CₙH₂ₙ₊₂ (n ≥ 1): CₙH₂ₙ₊₂ + (3n+1)/2 O₂ → nCO₂ + (n+1)H₂O, do đó luôn có n(H₂O) > n(CO₂) và n(alkane) = n(H₂O) - n(CO₂)."},{"id":"SH14","category":"sinh-hoc","grade":"Lớp 10","difficulty":"Khởi động","question":"Trong quá trình quang hợp ở cây xanh, khí oxygen (O₂) giải phóng ra ngoài khí quyển có nguồn gốc trực tiếp từ phân tử nào?","options":["Từ sự quang phân li phân tử nước (H₂O) ở pha sáng","Từ diệp lục tố chlorophyll bị phân hủy","Từ phân tử khí carbon dioxide (CO₂) ở chu trình Calvin","Từ phân tử glucose (C₆H₁₂O₆)"],"answer":0,"explanation":"Ở pha sáng quang hợp trên màng thylakoid, quá trình quang phân li nước (2H₂O → 4H⁺ + 4e⁻ + O₂) giải phóng toàn bộ khí O₂ ra môi trường."},{"id":"NV14","category":"ngu-van","grade":"Lớp 10","difficulty":"Khởi động","question":"Bài thơ thần 'Nam quốc sơn hà' (tương truyền vang lên bên phòng tuyến sông Như Nguyệt năm 1077 trong kháng chiến chống Tống thời Lý) được viết theo thể thơ nào?","options":["Thất ngôn tứ tuyệt Đường luật","Thất ngôn bát cú Đường luật","Song thất lục bát","Lục bát truyền thống"],"answer":0,"explanation":"'Nam quốc sơn hà' gồm 4 câu, mỗi câu 7 chữ, thuộc thể thơ thất ngôn tứ tuyệt Đường luật và được tôn vinh là bản Tuyên ngôn độc lập đầu tiên của dân tộc."},{"id":"LS14","category":"lich-su","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Nguyên tắc hoạt động quan trọng bậc nhất của Hội đồng Bảo an Liên Hợp Quốc nhằm tránh xung đột trực tiếp giữa các cường quốc là nguyên tắc nào?","options":["Biểu quyết theo đa số quá bán giản đơn của mọi quốc gia","Chỉ thông qua nghị quyết khi cả 193 nước thành viên đều đồng ý","Luân phiên quyền phủ quyết theo châu lục hằng tháng","Sự nhất trí giữa 5 nước Ủy viên thường trực (Liên bang Nga, Mỹ, Anh, Pháp, Trung Quốc)"],"answer":3,"explanation":"Các quyết định quan trọng của Hội đồng Bảo an Liên Hợp Quốc đòi hỏi sự nhất trí (không có phiếu phủ quyết) của cả 5 nước Ủy viên thường trực: Nga (kế thừa Liên Xô), Mỹ, Anh, Pháp và Trung Quốc."},{"id":"DL14","category":"dia-li","grade":"Lớp 12","difficulty":"Khởi động","question":"Nhà máy thủy điện có công suất lắp máy lớn nhất khu vực Đông Nam Á hiện nay (2.400 MW) nằm trên dòng sông Đà ở vùng Tây Bắc Việt Nam là:","options":["Thủy điện Sơn La","Thủy điện Yaly","Thủy điện Lai Châu","Thủy điện Hòa Bình"],"answer":0,"explanation":"Nhà máy thủy điện Sơn La trên sông Đà có công suất thiết kế 2.400 MW (6 tổ máy × 400 MW), là nhà máy thủy điện lớn nhất Việt Nam và Đông Nam Á (Thủy điện Hòa Bình sau mở rộng đạt 2.400 MW nhưng nguyên bản là 1.920 MW; Sơn La khánh thành 2012 với 2.400 MW)."},{"id":"TA14","category":"tieng-anh","grade":"Lớp 11","difficulty":"Khởi động","question":"Choose the word CLOSEST in meaning to 'sustainable' in: 'Vietnam is promoting sustainable tourism in Ha Long Bay and Trang An.'","options":["extravagant","environmentally friendly and long-lasting","exhausting","harmful and short-term"],"answer":1,"explanation":"`Sustainable` có nghĩa là bền vững, thân thiện với môi trường và duy trì lâu dài mà không làm tổn hại tài nguyên tương lai."},{"id":"XH23","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Để bảo đảm an ninh năng lượng quốc gia dài hạn và mục tiêu Net Zero 2050, cuối năm 2024 Quốc hội đã quyết nghị tái khởi động tiếp tục chủ trương đầu tư dự án năng lượng sạch quy mô lớn nào (và ban hành cơ chế đặc biệt năm 2025–2026)?","options":["Dự án Thủy điện sông Hồng thượng nguồn","Dự án Khai thác băng cháy Bắc Cực","Dự án Điện hạt nhân Ninh Thuận (Ninh Thuận 1 & Ninh Thuận 2)","Dự án Nhiệt điện than đồng bằng sông Hồng"],"answer":2,"explanation":"Ngày 30/11/2024, Quốc hội khóa XV thông qua chủ trương tiếp tục đầu tư Dự án điện hạt nhân Ninh Thuận; năm 2025 ban hành Nghị quyết 189/2025/QH15 về cơ chế đặc biệt và tháng 8/2026 Quốc hội khóa XVI tách thành 3 dự án độc lập để đẩy nhanh triển khai."},{"id":"XH24","category":"nha-nuoc-xh","grade":"Lớp 11","difficulty":"Khởi động","question":"[Giáo dục Kinh tế & Pháp luật 11] Trong nền kinh tế thị trường, khi mức giá chung của hàng hóa và dịch vụ tăng lên liên tục theo thời gian làm sức mua của đồng tiền bị suy giảm, hiện tượng đó gọi là gì?","options":["Giảm phát","Cân bằng cung - cầu","Thặng dư thương mại","Lạm phát"],"answer":3,"explanation":"Lạm phát là sự tăng mức giá chung một cách liên tục của hàng hóa và dịch vụ theo thời gian và sự mất giá trị (giảm sức mua) của một loại tiền tệ."},{"id":"XH25","category":"nha-nuoc-xh","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Tại Kỳ họp thứ nhất Quốc hội khóa XVI (tháng 4/2026), các chức danh lãnh đạo chủ chốt của Đảng và Nhà nước nhiệm kỳ 2026–2031 được kiện toàn gồm Tổng Bí thư, Chủ tịch nước Tô Lâm; Chủ tịch Quốc hội Trần Thanh Mẫn và Thủ tướng Chính phủ là ai?","options":["Ông Vương Đình Huệ","Ông Nguyễn Xuân Phúc","Ông Lê Minh Hưng","Ông Trương Tấn Sang"],"answer":2,"explanation":"Tháng 4/2026, tại Kỳ họp thứ nhất Quốc hội khóa XVI kiện toàn nhân sự nhiệm kỳ 2026–2031: Tổng Bí thư, Chủ tịch nước Tô Lâm; Thủ tướng Chính phủ Lê Minh Hưng; Chủ tịch Quốc hội Trần Thanh Mẫn."},{"id":"TD20","category":"trieu-dai","grade":"Tổng hợp","difficulty":"Khởi động","question":"Dưới triều vua Lê Thánh Tông (năm 1483), bộ quốc sử đồ sộ gồm 15 quyển ghi chép lịch sử từ thời Hồng Bàng đến khi Lê Thái Tổ dựng nghiệp được nhà sử học Ngô Sĩ Liên biên soạn hoàn chỉnh có tên là gì?","options":["Đại Việt sử lược","Khâm định Việt sử Thông giám cương mục","Đại Việt sử ký toàn thư","An Nam chí lược"],"answer":2,"explanation":"Ngô Sĩ Liên biên soạn hoàn thành 'Đại Việt sử ký toàn thư' (15 quyển) vào năm Quý Mão 1479 (niên hiệu Hồng Đức thứ 10, in khắc sau đó) dựa trên bộ sử của Lê Văn Hưu và Phan Phu Tiên."},{"id":"TN17","category":"trang-nguyen","grade":"Tổng hợp","difficulty":"Tăng tốc","question":"Vị 'Lưỡng quốc Trạng nguyên' thời Lê sơ đỗ đầu khoa thi Nhâm Tuất (1442) khi mới 26 tuổi — chính là khoa thi đầu tiên được dựng bia Tiến sĩ tại Văn Miếu - Quốc Tử Giám — là ai?","options":["Nguyễn Nghiêu Tư","Lương Thế Vinh","Nguyễn Trực","Vũ Kiệt"],"answer":2,"explanation":"Nguyễn Trực (1417–1474, quê Thanh Oai, Hà Nội) đỗ Trạng nguyên khoa Nhâm Tuất (1442) đời Lê Thái Tông, tên ông được khắc đầu tiên trên tấm bia Tiến sĩ cổ nhất tại Văn Miếu."},{"id":"TH13","category":"tin-hoc","grade":"Lớp 10","difficulty":"Khởi động","question":"Trong đại số logic Boole (Tin học 10), với hai mệnh đề logic `A = True` và `B = False`, giá trị của biểu thức `(A and not B) or (not A and B)` là gì?","options":["False","None","True","Báo lỗi cú pháp"],"answer":2,"explanation":"Đây chính là biểu thức phép toán XOR (hoặc loại trừ): `A and not B` = `True and True` = `True`; `True or False` = `True`."},{"id":"TH14","category":"tin-hoc","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Trong địa chỉ IPv4 (ví dụ `192.168.1.1`), mỗi địa chỉ IPv4 có độ dài bao nhiêu bit (và địa chỉ IPv6 thế hệ mới có độ dài bao nhiêu bit)?","options":["IPv4 dài 16 bit; IPv6 dài 64 bit","IPv4 dài 64 bit; IPv6 dài 256 bit","IPv4 dài 32 bit; IPv6 dài 128 bit","IPv4 dài 8 bit; IPv6 dài 32 bit"],"answer":2,"explanation":"Địa chỉ IPv4 gồm 4 octet × 8 bit = 32 bit (khoảng 4,3 tỷ địa chỉ), còn IPv6 được mở rộng lên 128 bit để đáp ứng nhu cầu kết nối Internet vạn vật (IoT)."},{"id":"TH15","category":"tin-hoc","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Cấu trúc dữ liệu Ngăn xếp (Stack) hoạt động theo nguyên tắc truy cập phần tử nào sau đây?","options":["Luôn lấy phần tử có giá trị nhỏ nhất ra trước","FIFO (First In, First Out — Vào trước ra trước)","Truy cập ngẫu nhiên bất kỳ phần tử nào ở đáy","LIFO (Last In, First Out — Vào sau ra trước)"],"answer":3,"explanation":"Ngăn xếp (Stack) hoạt động theo cơ chế LIFO (Last In, First Out - Vào sau ra trước); còn Hàng đợi (Queue) hoạt động theo cơ chế FIFO (First In, First Out - Vào trước ra trước)."},{"id":"SH15","category":"sinh-hoc","grade":"Lớp 12","difficulty":"Về đích","question":"[Sinh học phân tử 12 - GDPT 2018] Enzyme nào có khả năng tổng hợp mạch DNA bổ sung (cDNA) từ khuôn mẫu RNA trong quá trình 'phiên mã ngược' ở một số virus (như HIV) và công nghệ di truyền?","options":["DNA helicase","Restriction endonuclease (Enzyme cắt giới hạn)","Ligase","Reverse transcriptase (Enzyme phiên mã ngược)"],"answer":3,"explanation":"Enzyme phiên mã ngược (Reverse transcriptase) xúc tác tổng hợp sợi cDNA dựa trên mạch khuôn RNA — bổ sung quan trọng trong học thuyết trung tâm của sinh học phân tử hiện đại."},{"id":"NV15","category":"ngu-van","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Bài thơ chữ Hán 'Độc Tiểu Thanh kí' (Đọc truyện Tiểu Thanh) thể hiện niềm cảm thông sâu sắc với số phận người phụ nữ tài hoa bạc mệnh và câu hỏi 'Bất tri tam bách dư niên hậu / Thiên hạ hà nhân khấp Tố Như?' là của ai?","options":["Cao Bá Quát","Nguyễn Du","Nguyễn Trãi","Nguyễn Khuyến"],"answer":1,"explanation":"Đại thi hào Nguyễn Du (tự Tố Như) viết 'Độc Tiểu Thanh kí' trong tập 'Thanh Hiên thi tập', vừa khóc nàng Tiểu Thanh tài sắc bạc mệnh vừa tự thương cảm cho nỗi cô đơn của chính mình ba trăm năm sau."},{"id":"LS15","category":"lich-su","grade":"Lớp 11","difficulty":"Tăng tốc","question":"Đầu thế kỷ XX, hai xu hướng cứu nước theo khuynh hướng dân chủ tư sản là xu hướng 'bạo động' (Phong trào Đông Du) và xu hướng 'cải cách' (Duy Tân) gắn liền với hai nhà yêu nước tiền bối nào?","options":["Phan Bội Châu và Phan Châu Trinh","Hoàng Hoa Thám và Nguyễn Thái Học","Lương Văn Can và Nguyễn Trường Tộ","Tôn Thất Thuyết và Phan Đình Phùng"],"answer":0,"explanation":"Phan Bội Châu đại diện cho xu hướng bạo động (lập Duy Tân hội, tổ chức phong trào Đông Du 1905–1908), còn Phan Châu Trinh đại diện cho xu hướng cải cách dân chủ ('Khai dân trí, chấn dân khí, hậu dân sinh')."},{"id":"DL15","category":"dia-li","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Vùng kinh tế nào dẫn đầu cả nước về giá trị sản xuất công nghiệp, thu hút vốn đầu tư trực tiếp nước ngoài (FDI) và đóng góp ngân sách lớn nhất nhờ trung tâm đầu tàu TP. Hồ Chí Minh - Đồng Nai?","options":["Đồng bằng sông Hồng","Bắc Trung Bộ và Duyên hải miền Trung","Đồng bằng sông Cửu Long","Đông Nam Bộ"],"answer":3,"explanation":"Đông Nam Bộ là vùng kinh tế phát triển năng động bậc nhất Việt Nam, dẫn đầu về quy mô GRDP công nghiệp - dịch vụ, kim ngạch xuất khẩu và thu hút FDI."},{"id":"TA15","category":"tieng-anh","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Choose the correct relative pronoun: 'Ha Long Bay, _______ breathtaking limestone islands attract millions of visitors annually, is a UNESCO World Natural Heritage Site.'","options":["where","that","whose","which"],"answer":2,"explanation":"Đại từ quan hệ sở hữu `whose + Noun phrase` (`whose breathtaking limestone islands`) thay thế cho tính từ sở hữu `its` của danh từ đứng trước (`Ha Long Bay`)."},{"id":"TO16","category":"toan","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Trong không gian Oxyz, khoảng cách từ điểm M(1; 2; 3) đến mặt phẳng (P): 2x - 2y + z + 5 = 0 bằng bao nhiêu?","options":["3","1","2","6"],"answer":2,"explanation":"Áp dụng công thức khoảng cách: d(M, (P)) = |2·1 - 2·2 + 1·3 + 5| / √(2² + (-2)² + 1²) = |2 - 4 + 3 + 5| / √9 = 6 / 3 = 2."},{"id":"VL16","category":"vat-li","grade":"Lớp 12","difficulty":"Tăng tốc","question":"[Vật lí nhiệt 12 - GDPT 2018] Biết nhiệt nóng chảy riêng của nước đá ở 0 °C là λ = 3,34 × 10⁵ J/kg. Nhiệt lượng cần cung cấp để làm nóng chảy hoàn toàn 0,5 kg nước đá ở 0 °C thành nước ở 0 °C là:","options":["83,5 kJ","167 kJ","668 kJ","334 kJ"],"answer":1,"explanation":"Nhiệt lượng nóng chảy: Q = λ·m = (3,34 × 10⁵ J/kg) × 0,5 kg = 1,67 × 10⁵ J = 167 kJ."},{"id":"HH16","category":"hoa-hoc","grade":"Lớp 12","difficulty":"Tăng tốc","question":"Trong quá trình điện phân dung dịch CuSO₄ với điện cực trơ (graphite), tại cathode (cực âm) xảy ra quá trình nào đầu tiên?","options":["Quá trình khử ion Cu²⁺: Cu²⁺ + 2e → Cu","Quá trình oxi hóa nước giải phóng khí O₂","Quá trình khử ion SO₄²⁻ tạo khí SO₂","Quá trình hòa tan thanh graphite"],"answer":0,"explanation":"Trong bình điện phân, tại cathode (cực âm) luôn xảy ra quá trình KHỬ: ion Cu²⁺ nhận electron tạo kim loại đồng đỏ bám lên điện cực (Cu²⁺ + 2e → Cu); tại anode (cực dương) nước bị oxi hóa: 2H₂O → O₂↑ + 4H⁺ + 4e."}],"vcnvSets":[{"id":"VCNV01","title":"Chướng Ngại Vật 1: Tinh Hoa Ngàn Năm Văn Hiến","keywordDisplay":"VĂN MIẾU QUỐC TỬ GIÁM","letterCount":"17 chữ cái","centralHint":"Quần thể di tích gắn liền với trường đại học đầu tiên của nước ta (1076) và 82 bia Tiến sĩ lưu danh hiền tài Đại Việt.","rows":[{"word":"LÝ NHÂN TÔNG","question":"Hàng ngang 1 (10 chữ cái): Vị vua triều Lý mở khoa thi Nho học đầu tiên năm 1075 và lập Quốc Tử Giám năm 1076 là ai?","options":["Lý Thái Tổ","Lý Thánh Tông","Lý Nhân Tông","Lý Anh Tông"],"answer":2},{"word":"NGUYÊN KHÍ","question":"Hàng ngang 2 (9 chữ cái): Theo bài ký bia Tiến sĩ năm 1442 của Thân Nhân Trung, 'Hiền tài là _______ của quốc gia'?","options":["Nguyên khí","Trụ cột","Ánh sáng","Tinh hoa"],"answer":0},{"word":"CHU VĂN AN","question":"Hàng ngang 3 (8 chữ cái): Danh nho đời Trần dâng 'Thất trảm sớ' và được tôn vinh là 'Vạn thế sư biểu' (Người thầy của muôn đời), từng giữ chức Tư nghiệp ở trường quốc học là ai?","options":["Mạc Đĩnh Chi","Chu Văn An","Nguyễn Bỉnh Khiêm","Trương Hán Siêu"],"answer":1},{"word":"KHUÊ VĂN CÁC","question":"Hàng ngang 4 (10 chữ cái): Công trình kiến trúc lầu vuông 8 mái xây năm 1805, nay là biểu tượng chính thức của Thủ đô Hà Nội có tên là gì?","options":["Tháp Rùa","Khuê Văn Các","Cột cờ Hà Nội","Chùa Một Cột"],"answer":1}],"centralQuestion":"CHƯỚNG NGẠI VẬT TRUNG TÂM (17 chữ cái): Từ 4 gợi ý hàng ngang, hãy chọn từ khóa Chướng ngại vật của vòng thi này!","centralOptions":["Hoàng thành Thăng Long","Văn Miếu - Quốc Tử Giám","Thành cổ Cổ Loa","Đền Ngọc Sơn"],"centralAnswer":1,"explanation":"Văn Miếu (dựng năm 1070 thời Lý Thánh Tông) - Quốc Tử Giám (dựng năm 1076 thời Lý Nhân Tông), nơi Chu Văn An làm Tư nghiệp, có Khuê Văn Các và 82 tấm bia Tiến sĩ khắc câu 'Hiền tài là nguyên khí của quốc gia'."},{"id":"VCNV02","title":"Chướng Ngại Vật 2: Kỷ Nguyên Vươn Mình Của Dân Tộc","keywordDisplay":"CHUYỂN ĐỔI SỐ QUỐC GIA","letterCount":"18 chữ cái","centralHint":"Động lực đột phá chiến lược theo Nghị quyết 57-NQ/TW gắn với dữ liệu dân cư, dịch vụ công trực tuyến, AI và kinh tế số.","rows":[{"word":"VNEID","question":"Hàng ngang 1 (5 chữ cái): Ứng dụng định danh điện tử trên điện thoại tích hợp thẻ Căn cước của công dân Việt Nam có tên là gì?","options":["VNeID","ZaloPay","VssID","VNPost"],"answer":0},{"word":"TRÍ TUỆ NHÂN TẠO","question":"Hàng ngang 2 (14 chữ cái): Thuật ngữ tiếng Việt tương ứng với viết tắt 'AI' (Artificial Intelligence) trong chương trình Tin học 12 GDPT 2018 là gì?","options":["Thực tế ảo tăng cường","Trí tuệ nhân tạo","Điện toán đám mây","Mạng nơ-ron quang học"],"answer":1},{"word":"NGHỊ QUYẾT 57","question":"Hàng ngang 3 (11 chữ cái): Văn kiện đột phá của Bộ Chính trị ban hành ngày 22/12/2024 về phát triển khoa học, công nghệ và đổi mới sáng tạo mang số hiệu nào?","options":["Nghị quyết 18","Nghị quyết 36","Nghị quyết 57","Nghị quyết 68"],"answer":2},{"word":"DỊCH VỤ CÔNG","question":"Hàng ngang 4 (10 chữ cái): Cổng trực tuyến tại địa chỉ `dichvucong.gov.vn` giúp người dân làm thủ tục hành chính không giấy tờ được gọi là Cổng _______ Quốc gia?","options":["Thương mại","Dịch vụ công","Viễn thông","Tài chính"],"answer":1}],"centralQuestion":"CHƯỚNG NGẠI VẬT TRUNG TÂM (18 chữ cái): Hãy xác định từ khóa Chướng ngại vật kết nối 4 gợi ý trên!","centralOptions":["Công nghiệp hóa nông thôn","Chuyển đổi số quốc gia","Tự động hóa cơ khí","Phổ cập tin học văn phòng"],"centralAnswer":1,"explanation":"Chuyển đổi số quốc gia (gắn với Nghị quyết 57-NQ/TW, ứng dụng VNeID, Cổng Dịch vụ công Quốc gia và Trí tuệ nhân tạo) là đột phá chiến lược của Việt Nam hiện nay."},{"id":"VCNV03","title":"Chướng Ngại Vật 3: Bản Hùng Ca Lịch Sử & Văn Học","keywordDisplay":"ĐẠI CÁO BÌNH NGÔ","letterCount":"13 chữ cái","centralHint":"Áng 'thiên cổ hùng văn' tổng kết cuộc khởi nghĩa 10 năm đánh đuổi giặc Minh, khẳng định văn hiến, cương vực và độc lập của Đại Việt.","rows":[{"word":"LAM SƠN","question":"Hàng ngang 1 (6 chữ cái): Vùng đất ở Thanh Hóa nơi Lê Lợi dựng cờ khởi nghĩa năm 1418 chống quân Minh xâm lược là đâu?","options":["Hoa Lư","Lam Sơn","Tây Đô","Cổ Loa"],"answer":1},{"word":"NGUYỄN TRÃI","question":"Hàng ngang 2 (10 chữ cái): Danh nhân văn hóa thế giới hiệu là Ức Trai, tác giả 'Quốc âm thi tập' và 'Dư địa chí' là ai?","options":["Nguyễn Du","Nguyễn Trãi","Nguyễn Bỉnh Khiêm","Lê Quý Đôn"],"answer":1},{"word":"CHI LĂNG","question":"Hàng ngang 3 (7 chữ cái): Ải hiểm yếu ở Lạng Sơn nơi nghĩa quân Lam Sơn chém đầu tướng giặc Liễu Thăng mùa thu năm 1427 là ải nào?","options":["Ải Chi Lăng","Đèo Hải Vân","Đèo Ngang","Cửa ải Nam Quan"],"answer":0},{"word":"NHÂN NGHĨA","question":"Hàng ngang 4 (9 chữ cái): Tư tưởng cốt lõi mở đầu áng văn ('Việc _______ cốt ở yên dân / Quân điếu phạt trước lo trừ bạo') là tư tưởng gì?","options":["Pháp trị","Nhân nghĩa","Vô vi","Thần quyền"],"answer":1}],"centralQuestion":"CHƯỚNG NGẠI VẬT TRUNG TÂM (13 chữ cái): Áng 'thiên cổ hùng văn' nào là Chướng ngại vật của phần thi này?","centralOptions":["Nam quốc sơn hà","Hịch tướng sĩ","Đại cáo bình Ngô","Chiếu dời đô"],"centralAnswer":2,"explanation":"'Đại cáo bình Ngô' (Bình Ngô đại cáo, đầu năm 1428) do Nguyễn Trãi viết thay lời Lê Lợi sau thắng lợi của khởi nghĩa Lam Sơn (đỉnh cao là chiến thắng Chi Lăng - Xương Giang), mở đầu bằng tư tưởng Nhân nghĩa yêu nước thương dân."},{"id":"VCNV04","title":"Chướng Ngại Vật 4: Di Sản Mới Của Việt Nam","keywordDisplay":"TRẦN NHÂN TÔNG","letterCount":"12 chữ cái","centralHint":"Vị Hoàng đế anh minh hai lần lãnh đạo quân dân nhà Trần chiến thắng Nguyên - Mông, sau nhường ngôi xuất gia tu hành tại Yên Tử sáng lập Thiền phái Trúc Lâm.","rows":[{"word":"YÊN TỬ","question":"Hàng ngang 1 (5 chữ cái): Ngọn núi danh thắng ở Quảng Ninh nằm trong quần thể vừa được UNESCO công nhận là Di sản Văn hóa Thế giới ngày 12/7/2025 là núi nào?","options":["Núi Bà Đen","Núi Yên Tử","Núi Tản Viên","Núi Mẫu Sơn"],"answer":1},{"word":"BẠCH ĐẰNG","question":"Hàng ngang 2 (8 chữ cái): Dòng sông lịch sử nơi quân dân nhà Trần bắt sống tướng Ô Mã Nhi trong trận quyết chiến tháng 4/1288?","options":["Sông Như Nguyệt","Sông Bạch Đằng","Sông Gianh","Sông Lô"],"answer":1},{"word":"TRÚC LÂM","question":"Hàng ngang 3 (7 chữ cái): Thiền phái Phật giáo mang đậm bản sắc nhập thế của dân tộc Việt Nam ra đời thời Trần có tên là Thiền phái _______ Yên Tử?","options":["Trúc Lâm","Tào Động","Lâm Tế"," Thảo Đường"],"answer":0},{"word":"CƯ TRẦN LẠC ĐẠO","question":"Hàng ngang 4 (12 chữ cái): Bài phú chữ Nôm nổi tiếng thể hiện triết lý 'ở đời vui đạo' ('Cư trần lạc đạo thả tùy duyên') gắn với tên gọi bài phú nào?","options":["Ngọc tỉnh liên phú","Cư trần lạc đạo phú","Bạch Đằng giang phú","Tụng giá hoàn kinh sư"],"answer":1}],"centralQuestion":"CHƯỚNG NGẠI VẬT TRUNG TÂM (12 chữ cái): Vị vua - Phật hoàng nào là Chướng ngại vật của vòng thi này?","centralOptions":["Lý Thái Tổ","Trần Thái Tông","Trần Nhân Tông","Lê Thánh Tông"],"centralAnswer":2,"explanation":"Phật hoàng Trần Nhân Tông (1258–1308) lãnh đạo hai cuộc kháng chiến chống Nguyên - Mông (1285, 1288), sau xuất gia trên núi Yên Tử lập Thiền phái Trúc Lâm và sáng tác 'Cư trần lạc đạo phú'. Quần thể Yên Tử - Vĩnh Nghiêm - Côn Sơn, Kiếp Bạc được UNESCO vinh danh năm 2025."}]};
+(function () {
+  'use strict';
+
+  const DATA = window.OLYMPIA_DATA || { categories: [], questions: [], vcnvSets: [] };
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  const KEY = 'olympia_artifact_state_v1';
+
+  const catMap = {};
+  DATA.categories.forEach((c) => { catMap[c.id] = c; });
+
+  let store = {
+    bestOlympia: 0,
+    totalAnswered: 0,
+    totalCorrect: 0,
+    wrongIds: [],
+    starredIds: [],
+    soundOn: true
+  };
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) store = Object.assign(store, JSON.parse(raw));
+  } catch (_) {}
+
+  function saveStore() {
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (_) {}
+  }
+
+  // Web Audio Studio Sound Synthesizer
+  let audioCtx = null;
+  function sfx(kind) {
+    if (!store.soundOn) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const t0 = audioCtx.currentTime;
+      const note = (f, d0, dur, g, w) => {
+        const o = audioCtx.createOscillator();
+        const gn = audioCtx.createGain();
+        o.type = w || 'triangle';
+        o.frequency.setValueAtTime(f, t0 + d0);
+        gn.gain.setValueAtTime(g, t0 + d0);
+        gn.gain.exponentialRampToValueAtTime(0.001, t0 + d0 + dur);
+        o.connect(gn);
+        gn.connect(audioCtx.destination);
+        o.start(t0 + d0);
+        o.stop(t0 + d0 + dur);
+      };
+      if (kind === 'correct') {
+        note(523.25, 0, 0.13, 0.14);
+        note(659.25, 0.09, 0.15, 0.15);
+        note(783.99, 0.18, 0.26, 0.16);
+      } else if (kind === 'wrong') {
+        note(235, 0, 0.16, 0.13, 'sawtooth');
+        note(180, 0.14, 0.26, 0.13, 'sawtooth');
+      } else if (kind === 'bell') {
+        note(880, 0, 0.12, 0.16, 'sine');
+        note(1174.66, 0.08, 0.32, 0.16, 'sine');
+      } else if (kind === 'star') {
+        [587.33, 783.99, 987.77, 1174.66].forEach((f, i) => note(f, i * 0.08, 0.22, 0.14, 'sine'));
+      } else if (kind === 'win') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => note(f, i * 0.11, 0.3, 0.15));
+      }
+    } catch (_) {}
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  let activeTab = 'home';
+  let timer = null;
+  let qStart = 0;
+  let oly = null;
+  let prac = null;
+  let bankShowAns = true;
+
+  function clearTick() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function runTimer(sec, onTick, onDone) {
+    clearTick();
+    qStart = Date.now();
+    onTick(sec, sec);
+    timer = setInterval(() => {
+      const el = (Date.now() - qStart) / 1000;
+      const rem = Math.max(0, sec - el);
+      onTick(rem, sec);
+      if (rem <= 0) {
+        clearTick();
+        onDone();
+      }
+    }, 100);
+  }
+
+  function logResult(qId, ok) {
+    store.totalAnswered += 1;
+    if (ok) {
+      store.totalCorrect += 1;
+      store.wrongIds = store.wrongIds.filter((x) => x !== qId);
+    } else if (!store.wrongIds.includes(qId)) {
+      store.wrongIds.push(qId);
+    }
+    saveStore();
+    refreshHome();
+  }
+
+  function toggleStar(qId) {
+    if (store.starredIds.includes(qId)) {
+      store.starredIds = store.starredIds.filter((x) => x !== qId);
+    } else {
+      store.starredIds.push(qId);
+    }
+    saveStore();
+    refreshHome();
+  }
+
+  function setTab(tab) {
+    clearTick();
+    activeTab = tab;
+    ['home', 'olympia', 'practice', 'bank'].forEach((t) => {
+      document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+    });
+    document.querySelectorAll('.tab-btn').forEach((b) => {
+      const on = b.dataset.tab === tab;
+      b.className = on
+        ? 'tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition'
+        : 'tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] transition';
+    });
+    if (tab === 'home') refreshHome();
+    if (tab === 'olympia' && !oly) renderOlyLobby();
+    if (tab === 'practice' && !prac) renderPracSetup();
+    if (tab === 'bank') renderBank();
+  }
+
+  function refreshHome() {
+    const total = DATA.questions.length + DATA.vcnvSets.length * 5;
+    document.getElementById('st-total').textContent = total + ' câu';
+    document.getElementById('st-best').textContent = store.bestOlympia + ' điểm';
+    const rate = store.totalAnswered ? Math.round((store.totalCorrect / store.totalAnswered) * 100) + '%' : '—';
+    document.getElementById('st-acc').textContent = store.totalAnswered + ' (' + rate + ')';
+    document.getElementById('st-saved').textContent = store.wrongIds.length + ' sai · ' + store.starredIds.length + ' sao';
+
+    const grid = document.getElementById('subject-grid');
+    grid.innerHTML = DATA.categories.map((c) => {
+      const cnt = DATA.questions.filter((q) => q.category === c.id).length;
+      return `
+        <button type="button" data-jump="${c.id}" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-left transition">
+          <span class="text-xs sm:text-sm font-semibold truncate">${esc(c.name)}</span>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">${cnt} câu</span>
+        </button>
+      `;
+    }).join('');
+    grid.querySelectorAll('[data-jump]').forEach((b) => {
+      b.addEventListener('click', () => {
+        prac = null;
+        setTab('practice');
+        const sel = document.getElementById('pr-cat');
+        if (sel) sel.value = b.dataset.jump;
+      });
+    });
+  }
+
+  // =========================================================================
+  // OLYMPIA 4 ROUNDS
+  // =========================================================================
+  function renderOlyLobby() {
+    const box = document.getElementById('oly-container');
+    const vOpts = DATA.vcnvSets.map((v, i) => `<option value="${i}">${esc(v.title)}</option>`).join('');
+    box.innerHTML = `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--warning)]">Trường quay S14 · Luật thi 4 vòng</div>
+          <h2 class="text-lg font-extrabold">Chinh Phục Vòng Nguyệt Quế Đường Lên Đỉnh Olympia</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            Mỗi trận đấu rút ngẫu nhiên bộ câu hỏi trắc nghiệm 4 đáp án phủ kín 12 chuyên đề từ Triều đại, Trạng nguyên, Thời sự Xã hội 2026 đến 9 môn THPT lớp 10, 11, 12.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold mb-0.5">1. Khởi Động (12 câu × 10đ · 15s/câu)</div>
+            <div class="text-[var(--muted-foreground)]">Mỗi chuyên đề 1 câu hỏi phản xạ nhanh, không trừ điểm khi sai.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold mb-0.5">2. Vượt Chướng Ngại Vật (Tối đa 100đ)</div>
+            <div class="text-[var(--muted-foreground)]">Mở 4 hàng ngang (+10đ/hàng) &amp; bấm chuông giải Từ khóa Trung tâm (+60đ → +30đ).</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold mb-0.5">3. Tăng Tốc (4 câu · 30s/câu · Tối đa 160đ)</div>
+            <div class="text-[var(--muted-foreground)]">Đúng ≤7.5s: +40đ · ≤15s: +30đ · ≤22.5s: +20đ · ≤30s: +10đ.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold mb-0.5">4. Về Đích &amp; Ngôi Sao Hy Vọng ⭐</div>
+            <div class="text-[var(--muted-foreground)]">Chọn gói 20-20-20, 20-30-20 hoặc 30-30-30. Ngôi sao hy vọng nhân đôi điểm!</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-end gap-3 pt-2 border-t border-[var(--card-border)]">
+          <div class="flex-1 min-w-[210px]">
+            <label for="oly-vcnv-sel" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Chọn Chướng Ngại Vật vòng 2</label>
+            <select id="oly-vcnv-sel" class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="random">Ngẫu nhiên 1 trong 4 bộ Chướng Ngại Vật</option>
+              ${vOpts}
+            </select>
+          </div>
+          <button type="button" id="oly-start-btn" class="px-5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+            🔔 Bắt Đầu Trận Đấu Olympia
+          </button>
+        </div>
+      </div>
+    `;
+    document.getElementById('oly-start-btn').addEventListener('click', () => {
+      startOly(document.getElementById('oly-vcnv-sel').value);
+    });
+  }
+
+  function startOly(vChoice) {
+    sfx('bell');
+    const used = new Set();
+    const r1 = [];
+    shuffle(DATA.categories).forEach((cat) => {
+      let pool = DATA.questions.filter((q) => q.category === cat.id && q.difficulty === 'Khởi động');
+      if (!pool.length) pool = DATA.questions.filter((q) => q.category === cat.id);
+      const item = shuffle(pool)[0];
+      if (item) { used.add(item.id); r1.push(item); }
+    });
+    const vIdx = vChoice === 'random' ? Math.floor(Math.random() * DATA.vcnvSets.length) : Number(vChoice);
+    const r3 = shuffle(DATA.questions.filter((q) => !used.has(q.id) && q.difficulty === 'Tăng tốc')).slice(0, 4);
+    r3.forEach((q) => used.add(q.id));
+
+    oly = {
+      score: 0,
+      rs: { r1: 0, r2: 0, r3: 0, r4: 0 },
+      stage: 'r1',
+      r1, r1i: 0,
+      locked: false,
+      vcnv: DATA.vcnvSets[vIdx] || DATA.vcnvSets[0],
+      vRows: ['closed', 'closed', 'closed', 'closed'],
+      vActiveRow: null,
+      vCentralOpen: false,
+      vDone: false,
+      r3, r3i: 0,
+      pkg: null,
+      r4: [], r4i: 0,
+      starLeft: true,
+      starOn: false,
+      r4Open: false,
+      used,
+      logs: []
+    };
+    renderOly();
+  }
+
+  function renderOly() {
+    clearTick();
+    if (!oly) return renderOlyLobby();
+    if (oly.stage === 'r1') return renderR1();
+    if (oly.stage === 'r2') return renderR2();
+    if (oly.stage === 'r3') return renderR3();
+    if (oly.stage === 'r4_pick') return renderR4Pick();
+    if (oly.stage === 'r4') return renderR4Q();
+    if (oly.stage === 'done') return renderOlyDone();
+  }
+
+  function optionButtonClass(state) {
+    if (state === 'correct') return 'w-full text-left p-3 rounded-lg border-2 border-[var(--success)] bg-[var(--content)] flex items-start gap-2.5 text-xs sm:text-sm font-semibold transition';
+    if (state === 'wrong') return 'w-full text-left p-3 rounded-lg border-2 border-[var(--error)] bg-[var(--content)] flex items-start gap-2.5 text-xs sm:text-sm opacity-90 transition';
+    if (state === 'selected') return 'w-full text-left p-3 rounded-lg border-2 border-[var(--primary)] bg-[var(--content)] flex items-start gap-2.5 text-xs sm:text-sm font-semibold transition';
+    return 'w-full text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] flex items-start gap-2.5 text-xs sm:text-sm transition';
+  }
+
+  function renderR1() {
+    const box = document.getElementById('oly-container');
+    const q = oly.r1[oly.r1i];
+    const cat = catMap[q.category] || { name: q.category };
+    oly.locked = false;
+
+    box.innerHTML = `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">PHẦN 1 · KHỞI ĐỘNG</span>
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Câu ${oly.r1i + 1}/${oly.r1.length} (+10đ)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="oly-t-lbl" class="font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--border)]">15.0s</span>
+            <span class="font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--border)]">Điểm: <span id="oly-sc">${oly.score}</span></span>
+            <button type="button" id="oly-quit" class="px-2 py-1 rounded text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">Thoát</button>
+          </div>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+          <div id="oly-t-bar" class="h-full bg-[var(--primary)] transition-all duration-100" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-semibold">${esc(cat.name)}</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">${esc(q.grade)}</span>
+          </div>
+          <button type="button" id="oly-star-btn" class="text-xs font-semibold text-[var(--warning)]">
+            ${store.starredIds.includes(q.id) ? '★ Đã đánh dấu' : '☆ Đánh dấu câu này'}
+          </button>
+        </div>
+
+        <h3 class="text-sm sm:text-base font-bold leading-relaxed">${esc(q.question)}</h3>
+
+        <div id="oly-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${q.options.map((o, i) => `
+            <button type="button" data-idx="${i}" class="${optionButtonClass()}">
+              <span class="w-6 h-6 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-xs font-bold flex items-center justify-center shrink-0">${LETTERS[i]}</span>
+              <span>${esc(o)}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="oly-exp"></div>
+        <div id="oly-nxt" class="flex justify-end"></div>
+      </div>
+    `;
+
+    document.getElementById('oly-quit').addEventListener('click', () => { clearTick(); oly = null; renderOlyLobby(); });
+    document.getElementById('oly-star-btn').addEventListener('click', (e) => {
+      toggleStar(q.id);
+      e.currentTarget.textContent = store.starredIds.includes(q.id) ? '★ Đã đánh dấu' : '☆ Đánh dấu câu này';
+    });
+
+    const pick = (idx) => {
+      if (oly.locked) return;
+      oly.locked = true;
+      clearTick();
+      const ok = idx === q.answer;
+      const d = ok ? 10 : 0;
+      oly.score += d;
+      oly.rs.r1 += d;
+      logResult(q.id, ok);
+      sfx(ok ? 'correct' : 'wrong');
+      oly.logs.push({ round: 'Khởi động', q: q.question, chosen: idx >= 0 ? q.options[idx] : '(Hết giờ)', ans: q.options[q.answer], ok, d, exp: q.explanation });
+
+      document.getElementById('oly-sc').textContent = oly.score;
+      document.querySelectorAll('#oly-opts button').forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.className = optionButtonClass('correct');
+        else if (i === idx) b.className = optionButtonClass('wrong');
+      });
+
+      document.getElementById('oly-exp').innerHTML = `
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm space-y-1">
+          <div class="font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'}">
+            ${ok ? 'Chính xác! +10 điểm' : (idx < 0 ? 'Hết giờ! Đáp án đúng là ' + LETTERS[q.answer] : 'Chưa đúng! Đáp án đúng là ' + LETTERS[q.answer])}
+          </div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${esc(q.explanation)}</div>
+        </div>
+      `;
+      const last = oly.r1i >= oly.r1.length - 1;
+      document.getElementById('oly-nxt').innerHTML = `
+        <button type="button" id="oly-next-btn" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">
+          ${last ? 'Sang Phần 2: Vượt Chướng Ngại Vật →' : 'Câu tiếp theo (Enter) →'}
+        </button>
+      `;
+      document.getElementById('oly-next-btn').addEventListener('click', () => {
+        if (last) oly.stage = 'r2';
+        else oly.r1i += 1;
+        renderOly();
+      });
+    };
+
+    document.querySelectorAll('#oly-opts button').forEach((b) => {
+      b.addEventListener('click', () => pick(Number(b.dataset.idx)));
+    });
+
+    runTimer(15, (rem, tot) => {
+      const l = document.getElementById('oly-t-lbl');
+      const bar = document.getElementById('oly-t-bar');
+      if (l) l.textContent = rem.toFixed(1) + 's';
+      if (bar) bar.style.width = ((rem / tot) * 100) + '%';
+    }, () => pick(-1));
+  }
+
+  function cnvBonus() {
+    const opened = oly.vRows.filter((s) => s !== 'closed').length;
+    if (opened <= 1) return 60;
+    if (opened === 2) return 50;
+    if (opened === 3) return 40;
+    return 30;
+  }
+
+  function renderR2() {
+    clearTick();
+    const box = document.getElementById('oly-container');
+    const v = oly.vcnv;
+    const bonus = cnvBonus();
+
+    const rowsHtml = v.rows.map((r, idx) => {
+      const st = oly.vRows[idx];
+      const letters = r.word.replace(/\s+/g, '').split('');
+      const cells = letters.map((ch) => {
+        const show = st === 'solved' || oly.vDone;
+        return `<span class="w-6 h-7 rounded border ${show ? 'border-[var(--success)] text-[var(--success)] font-bold' : 'border-[var(--border)] text-[var(--muted-foreground)]'} bg-[var(--card)] font-mono text-xs inline-flex items-center justify-center">${show ? esc(ch) : '?'}</span>`;
+      }).join('');
+
+      let btn = '';
+      if (st === 'closed' && !oly.vDone) {
+        btn = `<button type="button" data-vrow="${idx}" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Mở hàng ${idx + 1}</button>`;
+      } else if (st === 'solved') {
+        btn = `<span class="text-xs font-bold" style="color:var(--success)">+10đ</span>`;
+      } else {
+        btn = `<span class="text-xs text-[var(--muted-foreground)]">Đã khóa</span>`;
+      }
+
+      return `
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">Hàng ngang ${idx + 1} (${letters.length} chữ cái)</div>
+            <div class="flex flex-wrap gap-1">${cells}</div>
+          </div>
+          <div>${btn}</div>
+        </div>
+      `;
+    }).join('');
+
+    let subPanel = '';
+    if (oly.vActiveRow !== null) {
+      const ri = oly.vActiveRow;
+      const ro = v.rows[ri];
+      subPanel = `
+        <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase text-[var(--warning)]">Câu hỏi Hàng ngang ${ri + 1} (+10 điểm)</span>
+            <span id="v-timer" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">15.0s</span>
+          </div>
+          <div class="text-sm font-bold">${esc(ro.question)}</div>
+          <div id="oly-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${ro.options.map((o, i) => `
+              <button type="button" data-ropt="${i}" class="${optionButtonClass()}">
+                <span class="w-6 h-6 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-xs font-bold flex items-center justify-center shrink-0">${LETTERS[i]}</span>
+                <span>${esc(o)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (oly.vCentralOpen) {
+      subPanel = `
+        <div class="p-4 rounded-xl bg-[var(--content)] border-2 border-[var(--warning)] space-y-3">
+          <div class="text-xs font-bold uppercase text-[var(--warning)]">🔔 BẤM CHUÔNG GIẢI CHƯỚNG NGẠI VẬT (+${bonus} ĐIỂM)</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Gợi ý: ${esc(v.centralHint)}</div>
+          <div class="text-sm font-bold">${esc(v.centralQuestion)}</div>
+          <div id="oly-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${v.centralOptions.map((o, i) => `
+              <button type="button" data-copt="${i}" class="${optionButtonClass()}">
+                <span class="w-6 h-6 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-xs font-bold flex items-center justify-center shrink-0">${LETTERS[i]}</span>
+                <span>${esc(o)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (oly.vDone) {
+      subPanel = `
+        <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5 text-xs sm:text-sm">
+          <div class="font-bold text-[var(--warning)]">Từ khóa Chướng Ngại Vật: ${esc(v.keywordDisplay)}</div>
+          <div class="text-[var(--muted-foreground)]">${esc(v.explanation)}</div>
+          <button type="button" id="oly-next-btn" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Sang Phần 3: Tăng Tốc →
+          </button>
+        </div>
+      `;
+    }
+
+    box.innerHTML = `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">PHẦN 2 · VƯỢT CHƯỚNG NGẠI VẬT</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Từ khóa: ${esc(v.letterCount)}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--border)]">Điểm: ${oly.score}</span>
+          ${(!oly.vDone && !oly.vCentralOpen) ? `
+            <button type="button" id="btn-cnv-bell" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              🔔 Giải Chướng Ngại Vật (+${bonus}đ)
+            </button>
+          ` : ''}
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="space-y-2">${rowsHtml}</div>
+        ${subPanel}
+      </div>
+    `;
+
+    box.querySelectorAll('[data-vrow]').forEach((b) => {
+      b.addEventListener('click', () => {
+        oly.vActiveRow = Number(b.dataset.vrow);
+        oly.vCentralOpen = false;
+        renderR2();
+      });
+    });
+
+    const bell = document.getElementById('btn-cnv-bell');
+    if (bell) {
+      bell.addEventListener('click', () => {
+        sfx('bell');
+        oly.vActiveRow = null;
+        oly.vCentralOpen = true;
+        renderR2();
+      });
+    }
+
+    if (oly.vActiveRow !== null) {
+      const ri = oly.vActiveRow;
+      const ro = v.rows[ri];
+      let answered = false;
+      const finish = (idx) => {
+        if (answered) return;
+        answered = true;
+        clearTick();
+        const ok = idx === ro.answer;
+        oly.vRows[ri] = ok ? 'solved' : 'failed';
+        if (ok) { oly.score += 10; oly.rs.r2 += 10; sfx('correct'); } else sfx('wrong');
+        oly.logs.push({ round: 'Vượt CNV - Hàng ' + (ri + 1), q: ro.question, chosen: idx >= 0 ? ro.options[idx] : '(Hết giờ)', ans: ro.options[ro.answer], ok, d: ok ? 10 : 0, exp: 'Hàng ngang: ' + ro.word });
+        oly.vActiveRow = null;
+        renderR2();
+      };
+      box.querySelectorAll('[data-ropt]').forEach((b) => b.addEventListener('click', () => finish(Number(b.dataset.ropt))));
+      runTimer(15, (rem) => {
+        const l = document.getElementById('v-timer');
+        if (l) l.textContent = rem.toFixed(1) + 's';
+      }, () => finish(-1));
+    }
+
+    if (oly.vCentralOpen) {
+      box.querySelectorAll('[data-copt]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.dataset.copt);
+          const ok = idx === v.centralAnswer;
+          const pts = ok ? bonus : 0;
+          oly.score += pts;
+          oly.rs.r2 += pts;
+          sfx(ok ? 'win' : 'wrong');
+          oly.logs.push({ round: 'Từ khóa Chướng Ngại Vật', q: v.centralQuestion, chosen: v.centralOptions[idx], ans: v.centralOptions[v.centralAnswer], ok, d: pts, exp: v.explanation });
+          oly.vCentralOpen = false;
+          oly.vDone = true;
+          renderR2();
+        });
+      });
+    }
+
+    const toR3 = document.getElementById('oly-next-btn');
+    if (toR3) toR3.addEventListener('click', () => { oly.stage = 'r3'; renderOly(); });
+  }
+
+  function calcSpeed(sec) {
+    if (sec <= 7.5) return 40;
+    if (sec <= 15) return 30;
+    if (sec <= 22.5) return 20;
+    return 10;
+  }
+
+  function renderR3() {
+    const box = document.getElementById('oly-container');
+    const q = oly.r3[oly.r3i];
+    const cat = catMap[q.category] || { name: q.category };
+    oly.locked = false;
+
+    box.innerHTML = `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">PHẦN 3 · TĂNG TỐC</span>
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Câu ${oly.r3i + 1}/4</span>
+            <span id="r3-tier" class="text-xs font-bold text-[var(--warning)]">Mốc điểm: +40đ</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="oly-t-lbl" class="font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--border)]">30.0s</span>
+            <span class="font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--border)]">Điểm: <span id="oly-sc">${oly.score}</span></span>
+          </div>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+          <div id="oly-t-bar" class="h-full bg-[var(--primary)] transition-all duration-100" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-semibold">${esc(cat.name)} · ${esc(q.grade)}</span>
+          <span class="text-[var(--muted-foreground)]">≤7.5s: 40đ · ≤15s: 30đ · ≤22.5s: 20đ · ≤30s: 10đ</span>
+        </div>
+        <h3 class="text-sm sm:text-base font-bold leading-relaxed">${esc(q.question)}</h3>
+        <div id="oly-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${q.options.map((o, i) => `
+            <button type="button" data-idx="${i}" class="${optionButtonClass()}">
+              <span class="w-6 h-6 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-xs font-bold flex items-center justify-center shrink-0">${LETTERS[i]}</span>
+              <span>${esc(o)}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="oly-exp"></div>
+        <div id="oly-nxt" class="flex justify-end"></div>
+      </div>
+    `;
+
+    const pick = (idx) => {
+      if (oly.locked) return;
+      oly.locked = true;
+      const elapsed = (Date.now() - qStart) / 1000;
+      clearTick();
+      const ok = idx === q.answer;
+      const d = ok ? calcSpeed(elapsed) : 0;
+      oly.score += d;
+      oly.rs.r3 += d;
+      logResult(q.id, ok);
+      sfx(ok ? 'correct' : 'wrong');
+      oly.logs.push({ round: `Tăng tốc (${elapsed.toFixed(1)}s)`, q: q.question, chosen: idx >= 0 ? q.options[idx] : '(Hết giờ)', ans: q.options[q.answer], ok, d, exp: q.explanation });
+
+      document.getElementById('oly-sc').textContent = oly.score;
+      document.querySelectorAll('#oly-opts button').forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.className = optionButtonClass('correct');
+        else if (i === idx) b.className = optionButtonClass('wrong');
+      });
+      document.getElementById('oly-exp').innerHTML = `
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm space-y-1">
+          <div class="font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'}">
+            ${ok ? `Phản xạ ${elapsed.toFixed(1)} giây → +${d} điểm!` : `Chưa đúng! Đáp án đúng là ${LETTERS[q.answer]}`}
+          </div>
+          <div class="text-[var(--muted-foreground)]">${esc(q.explanation)}</div>
+        </div>
+      `;
+      const last = oly.r3i >= 3;
+      document.getElementById('oly-nxt').innerHTML = `
+        <button type="button" id="oly-next-btn" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">
+          ${last ? 'Sang Phần 4: Về Đích →' : 'Câu Tăng Tốc tiếp theo →'}
+        </button>
+      `;
+      document.getElementById('oly-next-btn').addEventListener('click', () => {
+        if (last) oly.stage = 'r4_pick';
+        else oly.r3i += 1;
+        renderOly();
+      });
+    };
+
+    document.querySelectorAll('#oly-opts button').forEach((b) => b.addEventListener('click', () => pick(Number(b.dataset.idx))));
+    runTimer(30, (rem, tot) => {
+      const l = document.getElementById('oly-t-lbl');
+      const bar = document.getElementById('oly-t-bar');
+      const tier = document.getElementById('r3-tier');
+      if (l) l.textContent = rem.toFixed(1) + 's';
+      if (tier) tier.textContent = 'Mốc điểm: +' + calcSpeed(tot - rem) + 'đ';
+      if (bar) bar.style.width = ((rem / tot) * 100) + '%';
+    }, () => pick(-1));
+  }
+
+  function renderR4Pick() {
+    const box = document.getElementById('oly-container');
+    box.innerHTML = `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">PHẦN 4 · VỀ ĐÍCH</span>
+          <span class="font-mono text-xs sm:text-sm font-bold">Điểm hiện tại: ${oly.score}</span>
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-base font-bold">Chọn Gói Câu Hỏi Về Đích</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Bạn có 1 quyền đặt <strong>Ngôi Sao Hy Vọng ⭐</strong> trước khi mở bất kỳ câu hỏi nào để nhân đôi điểm số.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button type="button" data-pkg="20,20,20" class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-left space-y-1.5 transition">
+            <div class="text-xs font-bold text-[var(--success)]">Tổng 60 điểm</div>
+            <div class="text-base font-extrabold">Gói 20 - 20 - 20</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Chiến thuật chắc chắn, bảo toàn điểm số.</div>
+          </button>
+          <button type="button" data-pkg="20,30,20" class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-left space-y-1.5 transition">
+            <div class="text-xs font-bold text-[var(--warning)]">Tổng 70 điểm</div>
+            <div class="text-base font-extrabold">Gói 20 - 30 - 20</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Cân bằng công thủ, tạo điểm nhấn ở câu giữa.</div>
+          </button>
+          <button type="button" data-pkg="30,30,30" class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-left space-y-1.5 transition">
+            <div class="text-xs font-bold text-[var(--accent)]">Tổng 90 điểm</div>
+            <div class="text-base font-extrabold">Gói 30 - 30 - 30</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Bứt phá ngoạn mục với 3 câu vận dụng cao!</div>
+          </button>
+        </div>
+      </div>
+    `;
+    box.querySelectorAll('[data-pkg]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const pkg = b.dataset.pkg.split(',').map(Number);
+        const p20 = shuffle(DATA.questions.filter((q) => !oly.used.has(q.id) && q.difficulty !== 'Về đích'));
+        const p30 = shuffle(DATA.questions.filter((q) => !oly.used.has(q.id) && q.difficulty === 'Về đích'));
+        oly.pkg = pkg;
+        oly.r4 = pkg.map((pt) => {
+          const item = (pt === 30 && p30.length ? p30 : p20).shift() || shuffle(DATA.questions)[0];
+          oly.used.add(item.id);
+          return item;
+        });
+        oly.r4i = 0;
+        oly.starLeft = true;
+        oly.starOn = false;
+        oly.r4Open = false;
+        oly.stage = 'r4';
+        renderOly();
+      });
+    });
+  }
+
+  function renderR4Q() {
+    const box = document.getElementById('oly-container');
+    const idx = oly.r4i;
+    const pts = oly.pkg[idx];
+    const q = oly.r4[idx];
+    const cat = catMap[q.category] || { name: q.category };
+
+    if (!oly.r4Open) {
+      box.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">VỀ ĐÍCH · CÂU ${idx + 1}/3 (${pts} ĐIỂM)</span>
+            <span class="font-mono text-xs sm:text-sm font-bold">Điểm: ${oly.score}</span>
+          </div>
+          <div class="space-y-1">
+            <div class="text-sm sm:text-base font-bold">Lĩnh vực: ${esc(cat.name)} (${esc(q.grade)})</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              ${oly.starLeft
+                ? `Bạn có muốn đặt <strong>Ngôi Sao Hy Vọng ⭐</strong> cho câu ${pts} điểm này không? (Đúng: +${pts * 2}đ · Sai: -${pts}đ)`
+                : 'Nhấn nút bên dưới để mở câu hỏi và bắt đầu tính giờ.'}
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            ${oly.starLeft ? `
+              <button type="button" id="btn-star-go" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">
+                ⭐ Đặt Ngôi Sao Hy Vọng &amp; Mở Câu Hỏi (+${pts * 2}đ / -${pts}đ)
+              </button>
+            ` : ''}
+            <button type="button" id="btn-norm-go" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              Mở Câu Hỏi Bình Thường (+${pts}đ)
+            </button>
+          </div>
+        </div>
+      `;
+      const sb = document.getElementById('btn-star-go');
+      if (sb) sb.addEventListener('click', () => { sfx('star'); oly.starLeft = false; oly.starOn = true; oly.r4Open = true; renderR4Q(); });
+      document.getElementById('btn-norm-go').addEventListener('click', () => { oly.starOn = false; oly.r4Open = true; renderR4Q(); });
+      return;
+    }
+
+    oly.locked = false;
+    const dur = pts === 30 ? 25 : 20;
+
+    box.innerHTML = `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">VỀ ĐÍCH · ${pts} ĐIỂM</span>
+            ${oly.starOn ? `<span class="text-xs font-bold text-[var(--warning)]">⭐ NGÔI SAO HY VỌNG (+${pts * 2}đ / -${pts}đ)</span>` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="oly-t-lbl" class="font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--border)]">${dur}.0s</span>
+            <span class="font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--border)]">Điểm: <span id="oly-sc">${oly.score}</span></span>
+          </div>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+          <div id="oly-t-bar" class="h-full bg-[var(--primary)] transition-all duration-100" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="text-xs font-semibold text-[var(--muted-foreground)]">${esc(cat.name)} · ${esc(q.grade)}</div>
+        <h3 class="text-sm sm:text-base font-bold leading-relaxed">${esc(q.question)}</h3>
+        <div id="oly-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${q.options.map((o, i) => `
+            <button type="button" data-idx="${i}" class="${optionButtonClass()}">
+              <span class="w-6 h-6 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-xs font-bold flex items-center justify-center shrink-0">${LETTERS[i]}</span>
+              <span>${esc(o)}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="oly-exp"></div>
+        <div id="oly-nxt" class="flex justify-end"></div>
+      </div>
+    `;
+
+    const pick = (idx) => {
+      if (oly.locked) return;
+      oly.locked = true;
+      clearTick();
+      const ok = idx === q.answer;
+      const d = ok ? (oly.starOn ? pts * 2 : pts) : (oly.starOn ? -pts : 0);
+      oly.score += d;
+      oly.rs.r4 += d;
+      logResult(q.id, ok);
+      sfx(ok ? 'correct' : 'wrong');
+      oly.logs.push({ round: `Về đích ${pts}đ${oly.starOn ? ' ⭐' : ''}`, q: q.question, chosen: idx >= 0 ? q.options[idx] : '(Hết giờ)', ans: q.options[q.answer], ok, d, exp: q.explanation });
+
+      document.getElementById('oly-sc').textContent = oly.score;
+      document.querySelectorAll('#oly-opts button').forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.className = optionButtonClass('correct');
+        else if (i === idx) b.className = optionButtonClass('wrong');
+      });
+      document.getElementById('oly-exp').innerHTML = `
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm space-y-1">
+          <div class="font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'}">
+            ${ok ? `Chính xác! (${d >= 0 ? '+' + d : d} điểm)` : `Chưa đúng! Đáp án đúng là ${LETTERS[q.answer]} (${d >= 0 ? '+' + d : d} điểm)`}
+          </div>
+          <div class="text-[var(--muted-foreground)]">${esc(q.explanation)}</div>
+        </div>
+      `;
+      const last = idx >= 2;
+      document.getElementById('oly-nxt').innerHTML = `
+        <button type="button" id="oly-next-btn" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">
+          ${last ? '🏆 Xem Lễ Trao Vòng Nguyệt Quế →' : 'Câu Về Đích tiếp theo →'}
+        </button>
+      `;
+      document.getElementById('oly-next-btn').addEventListener('click', () => {
+        if (last) oly.stage = 'done';
+        else { oly.r4i += 1; oly.starOn = false; oly.r4Open = false; }
+        renderOly();
+      });
+    };
+
+    document.querySelectorAll('#oly-opts button').forEach((b) => b.addEventListener('click', () => pick(Number(b.dataset.idx))));
+    runTimer(dur, (rem, tot) => {
+      const l = document.getElementById('oly-t-lbl');
+      const bar = document.getElementById('oly-t-bar');
+      if (l) l.textContent = rem.toFixed(1) + 's';
+      if (bar) bar.style.width = ((rem / tot) * 100) + '%';
+    }, () => pick(-1));
+  }
+
+  function renderOlyDone() {
+    sfx('win');
+    if (oly.score > store.bestOlympia) {
+      store.bestOlympia = oly.score;
+      saveStore();
+      refreshHome();
+    }
+    let rank = 'Nhà Leo Núi Đầy Bản Lĩnh';
+    if (oly.score >= 300) rank = 'Quán Quân Vòng Nguyệt Quế Vàng Olympia';
+    else if (oly.score >= 220) rank = 'Nhà Vô Địch Cuộc Thi Quý Olympia';
+    else if (oly.score >= 150) rank = 'Nhà Vô Địch Cuộc Thi Tháng Olympia';
+
+    const box = document.getElementById('oly-container');
+    box.innerHTML = `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="text-xs font-bold uppercase text-[var(--warning)]">Tổng kết trận đấu · Kỷ lục: ${store.bestOlympia} điểm</div>
+        <h2 class="text-lg sm:text-xl font-extrabold">🏆 ${esc(rank)} — ${oly.score} Điểm</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="font-mono font-bold text-base">${oly.rs.r1}đ</div><div class="text-xs text-[var(--muted-foreground)]">Khởi động</div></div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="font-mono font-bold text-base">${oly.rs.r2}đ</div><div class="text-xs text-[var(--muted-foreground)]">Vượt CNV</div></div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="font-mono font-bold text-base">${oly.rs.r3}đ</div><div class="text-xs text-[var(--muted-foreground)]">Tăng tốc</div></div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="font-mono font-bold text-base">${oly.rs.r4}đ</div><div class="text-xs text-[var(--muted-foreground)]">Về đích</div></div>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" id="oly-again" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Thi Đấu Trận Mới</button>
+          <button type="button" id="oly-back" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Về Sảnh Chọn Đề</button>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        ${oly.logs.map((h, i) => `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5 text-xs sm:text-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--muted-foreground)]">#${i + 1} · ${esc(h.round)}</span>
+              <span class="font-bold" style="color:${h.ok ? 'var(--success)' : 'var(--error)'}">${h.ok ? 'Đúng' : 'Sai'} (${h.d >= 0 ? '+' + h.d : h.d}đ)</span>
+            </div>
+            <div class="font-bold">${esc(h.q)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Bạn chọn: <strong>${esc(h.chosen)}</strong> · Đáp án đúng: <strong style="color:var(--success)">${esc(h.ans)}</strong></div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(h.exp)}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('oly-again').addEventListener('click', () => startOly('random'));
+    document.getElementById('oly-back').addEventListener('click', () => { oly = null; renderOlyLobby(); });
+  }
+
+  // =========================================================================
+  // PRACTICE CUSTOM EXAM BUILDER
+  // =========================================================================
+  function renderPracSetup() {
+    const box = document.getElementById('prac-container');
+    const cOpts = DATA.categories.map((c) => {
+      const cnt = DATA.questions.filter((q) => q.category === c.id).length;
+      return `<option value="${c.id}">${esc(c.name)} (${cnt} câu)</option>`;
+    }).join('');
+
+    box.innerHTML = `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="space-y-1">
+          <div class="text-xs font-bold uppercase text-[var(--success)]">Tùy chỉnh bộ đề 4 đáp án</div>
+          <h2 class="text-base sm:text-lg font-extrabold">Tổng Ôn Kiến Thức Theo Môn Học &amp; Khối Lớp 10 · 11 · 12</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div>
+            <label for="pr-cat" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Chuyên đề / Môn học</label>
+            <select id="pr-cat" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="all">Tất cả 12 chuyên đề (${DATA.questions.length} câu)</option>
+              <option value="grp:vn">Nhóm Việt Nam Xưa &amp; Nay (Triều đại · Trạng nguyên · XH 2026)</option>
+              <option value="grp:khtn">Nhóm KHTN &amp; Tin (Toán · Lí · Hóa · Sinh · Tin)</option>
+              <option value="grp:khxh">Nhóm KHXH &amp; Anh (Văn · Sử · Địa · Anh)</option>
+              <option value="sp:wrong">Ôn lại các câu đã làm sai (${store.wrongIds.length} câu)</option>
+              <option value="sp:star">Các câu đã đánh dấu ★ (${store.starredIds.length} câu)</option>
+              ${cOpts}
+            </select>
+          </div>
+          <div>
+            <label for="pr-grade" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Khối lớp</label>
+            <select id="pr-grade" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="all">Tất cả (10, 11, 12 &amp; Tổng hợp)</option>
+              <option value="Lớp 10">Lớp 10</option>
+              <option value="Lớp 11">Lớp 11</option>
+              <option value="Lớp 12">Lớp 12</option>
+              <option value="Tổng hợp">Tổng hợp (Triều đại · Trạng nguyên · XH)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pr-diff" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Mức độ</label>
+            <select id="pr-diff" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="all">Mọi mức độ</option>
+              <option value="Khởi động">Khởi động (Cơ bản)</option>
+              <option value="Tăng tốc">Tăng tốc (Vận dụng)</option>
+              <option value="Về đích">Về đích (Vận dụng cao)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pr-cnt" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Số câu hỏi</label>
+            <select id="pr-cnt" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="10">10 câu</option>
+              <option value="20" selected>20 câu</option>
+              <option value="40">40 câu</option>
+              <option value="60">60 câu</option>
+              <option value="200">Toàn bộ câu khớp bộ lọc</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="pr-mode" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Chế độ chấm điểm</label>
+            <select id="pr-mode" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="instant">Xem đáp án &amp; lời giải chi tiết ngay sau từng câu</option>
+              <option value="exam">Làm bài thi tổng hợp — nộp bài chấm điểm cuối giờ</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="pr-err" class="hidden text-xs font-semibold" style="color:var(--error)"></div>
+
+        <button type="button" id="pr-go" class="px-5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">
+          Bắt Đầu Làm Đề Tổng Ôn →
+        </button>
+      </div>
+    `;
+
+    document.getElementById('pr-go').addEventListener('click', () => {
+      const cv = document.getElementById('pr-cat').value;
+      const gv = document.getElementById('pr-grade').value;
+      const dv = document.getElementById('pr-diff').value;
+      const nv = Number(document.getElementById('pr-cnt').value);
+      const mv = document.getElementById('pr-mode').value;
+
+      let pool = DATA.questions.slice();
+      if (cv === 'sp:wrong') pool = pool.filter((q) => store.wrongIds.includes(q.id));
+      else if (cv === 'sp:star') pool = pool.filter((q) => store.starredIds.includes(q.id));
+      else if (cv.startsWith('grp:')) {
+        const g = cv.split(':')[1];
+        const set = new Set(DATA.categories.filter((c) => c.group === g).map((c) => c.id));
+        pool = pool.filter((q) => set.has(q.category));
+      } else if (cv !== 'all') pool = pool.filter((q) => q.category === cv);
+
+      if (gv !== 'all') pool = pool.filter((q) => q.grade === gv);
+      if (dv !== 'all') pool = pool.filter((q) => q.difficulty === dv);
+
+      if (!pool.length) {
+        const er = document.getElementById('pr-err');
+        er.classList.remove('hidden');
+        er.textContent = 'Chưa có câu hỏi khớp bộ lọc này. Hãy chọn Tất cả khối lớp hoặc Mọi mức độ nhé!';
+        return;
+      }
+
+      const list = shuffle(pool).slice(0, nv);
+      prac = { list, i: 0, mode: mv, ans: new Array(list.length).fill(null), done: false, t0: Date.now() };
+      renderPracQ();
+    });
+  }
+
+  function renderPracQ() {
+    if (!prac) return renderPracSetup();
+    if (prac.done) return renderPracDone();
+    const box = document.getElementById('prac-container');
+    const q = prac.list[prac.i];
+    const cat = catMap[q.category] || { name: q.category };
+    const picked = prac.ans[prac.i];
+    const reveal = prac.mode === 'instant' && picked !== null;
+
+    box.innerHTML = `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Câu ${prac.i + 1} / ${prac.list.length}</span>
+          <span class="text-[var(--muted-foreground)] font-semibold">Đã chọn: ${prac.ans.filter((x) => x !== null).length}/${prac.list.length}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          ${prac.mode === 'exam' ? `<button type="button" id="pr-sub" class="px-3 py-1.5 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Nộp bài</button>` : ''}
+          <button type="button" id="pr-reset" class="px-2.5 py-1.5 rounded-md text-xs bg-[var(--content)] border border-[var(--border)]">Đổi đề</button>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-semibold">${esc(cat.name)}</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">${esc(q.grade)} · ${esc(q.difficulty)}</span>
+          </div>
+          <button type="button" id="pr-star" class="font-semibold text-[var(--warning)]">
+            ${store.starredIds.includes(q.id) ? '★ Đã lưu' : '☆ Lưu câu khó'}
+          </button>
+        </div>
+
+        <h3 class="text-sm sm:text-base font-bold leading-relaxed">${esc(q.question)}</h3>
+
+        <div id="prac-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${q.options.map((o, idx) => {
+            let st = '';
+            if (reveal) {
+              if (idx === q.answer) st = 'correct';
+              else if (idx === picked) st = 'wrong';
+            } else if (picked === idx) st = 'selected';
+            return `
+              <button type="button" data-idx="${idx}" ${reveal ? 'disabled' : ''} class="${optionButtonClass(st)}">
+                <span class="w-6 h-6 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-xs font-bold flex items-center justify-center shrink-0">${LETTERS[idx]}</span>
+                <span>${esc(o)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${reveal ? `
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm space-y-1">
+            <div class="font-bold" style="color:${picked === q.answer ? 'var(--success)' : 'var(--error)'}">
+              ${picked === q.answer ? 'Chính xác!' : 'Chưa đúng — Đáp án đúng là ' + LETTERS[q.answer]}
+            </div>
+            <div class="text-[var(--muted-foreground)] leading-relaxed">${esc(q.explanation)}</div>
+          </div>
+        ` : ''}
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+          <button type="button" id="pr-prev" ${prac.i === 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)] disabled:opacity-40">← Câu trước</button>
+          ${prac.i < prac.list.length - 1
+            ? `<button type="button" id="pr-next" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Câu tiếp theo →</button>`
+            : `<button type="button" id="pr-fin" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Xem Tổng Kết Điểm →</button>`
+          }
+        </div>
+      </div>
+    `;
+
+    document.getElementById('pr-reset').addEventListener('click', () => { prac = null; renderPracSetup(); });
+    document.getElementById('pr-star').addEventListener('click', (e) => {
+      toggleStar(q.id);
+      e.currentTarget.textContent = store.starredIds.includes(q.id) ? '★ Đã lưu' : '☆ Lưu câu khó';
+    });
+
+    box.querySelectorAll('#prac-opts button').forEach((b) => {
+      b.addEventListener('click', () => {
+        const idx = Number(b.dataset.idx);
+        if (prac.mode === 'instant' && prac.ans[prac.i] !== null) return;
+        prac.ans[prac.i] = idx;
+        if (prac.mode === 'instant') {
+          const ok = idx === q.answer;
+          logResult(q.id, ok);
+          sfx(ok ? 'correct' : 'wrong');
+        }
+        renderPracQ();
+      });
+    });
+
+    const pv = document.getElementById('pr-prev');
+    if (pv) pv.addEventListener('click', () => { if (prac.i > 0) { prac.i -= 1; renderPracQ(); } });
+    const nx = document.getElementById('pr-next');
+    if (nx) nx.addEventListener('click', () => { if (prac.i < prac.list.length - 1) { prac.i += 1; renderPracQ(); } });
+
+    const finish = () => {
+      if (prac.mode === 'exam') {
+        prac.list.forEach((item, idx) => {
+          if (prac.ans[idx] !== null) logResult(item.id, prac.ans[idx] === item.answer);
+        });
+      }
+      prac.done = true;
+      sfx('win');
+      renderPracDone();
+    };
+    const sb = document.getElementById('pr-sub');
+    if (sb) sb.addEventListener('click', finish);
+    const fn = document.getElementById('pr-fin');
+    if (fn) fn.addEventListener('click', finish);
+  }
+
+  function renderPracDone() {
+    const box = document.getElementById('prac-container');
+    const tot = prac.list.length;
+    const right = prac.list.filter((q, i) => prac.ans[i] === q.answer).length;
+    const sc10 = ((right / tot) * 10).toFixed(2);
+    const sec = Math.max(1, Math.round((Date.now() - prac.t0) / 1000));
+
+    box.innerHTML = `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="text-xs font-bold uppercase text-[var(--success)]">Hoàn thành đề tổng ôn</div>
+        <h2 class="text-lg font-extrabold">Kết Quả: ${right}/${tot} câu đúng (${sc10}/10 điểm)</h2>
+        <div class="text-xs text-[var(--muted-foreground)]">Thời gian làm bài: ${Math.floor(sec / 60)} phút ${sec % 60} giây.</div>
+        <button type="button" id="pr-again" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Tạo Đề Luyện Tập Mới</button>
+      </div>
+
+      <div class="space-y-2.5">
+        ${prac.list.map((q, i) => {
+          const pk = prac.ans[i];
+          const ok = pk === q.answer;
+          const cat = catMap[q.category] || { name: q.category };
+          return `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2 text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-[var(--muted-foreground)]">Câu ${i + 1} · ${esc(cat.name)} (${esc(q.grade)})</span>
+                <span class="font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'}">${ok ? 'Đúng' : (pk === null ? 'Bỏ trống' : 'Sai')}</span>
+              </div>
+              <div class="font-bold">${esc(q.question)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                ${q.options.map((o, idx) => `
+                  <div class="p-2 rounded border ${idx === q.answer ? 'border-[var(--success)] font-bold' : 'border-[var(--border)]'} bg-[var(--content)]">
+                    ${LETTERS[idx]}. ${esc(o)} ${pk === idx && idx !== q.answer ? '(Bạn chọn)' : ''}
+                  </div>
+                `).join('')}
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(q.explanation)}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+    document.getElementById('pr-again').addEventListener('click', () => { prac = null; renderPracSetup(); });
+  }
+
+  // =========================================================================
+  // QUESTION BANK & FLASHCARD SEARCH
+  // =========================================================================
+  function renderBank() {
+    const kw = (document.getElementById('bk-q').value || '').trim().toLowerCase();
+    const cv = document.getElementById('bk-cat').value;
+    const gv = document.getElementById('bk-grade').value;
+
+    const list = DATA.questions.filter((q) => {
+      if (cv !== 'all' && q.category !== cv) return false;
+      if (gv !== 'all' && q.grade !== gv) return false;
+      if (kw) {
+        const hay = (q.question + ' ' + q.options.join(' ') + ' ' + q.explanation).toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+
+    document.getElementById('bk-count').textContent =
+      `Hiển thị ${list.length}/${DATA.questions.length} câu độc lập (+ ${DATA.vcnvSets.length * 5} câu Vượt Chướng Ngại Vật)`;
+
+    document.getElementById('bk-list').innerHTML = list.map((q, i) => {
+      const cat = catMap[q.category] || { name: q.category };
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono font-bold">${esc(q.id)}</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-semibold">${esc(cat.name)}</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">${esc(q.grade)} · ${esc(q.difficulty)}</span>
+          </div>
+          <div class="font-bold">Câu ${i + 1}: ${esc(q.question)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+            ${q.options.map((o, idx) => `
+              <div class="p-2 rounded border ${bankShowAns && idx === q.answer ? 'border-[var(--success)] font-bold' : 'border-[var(--border)]'} bg-[var(--content)]">
+                <strong>${LETTERS[idx]}.</strong> ${esc(o)}
+              </div>
+            `).join('')}
+          </div>
+          ${bankShowAns ? `
+            <div class="p-2.5 rounded bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong class="text-[var(--foreground)]">Đáp án ${LETTERS[q.answer]}:</strong> ${esc(q.explanation)}
+            </div>
+          ` : `
+            <details class="text-xs">
+              <summary class="cursor-pointer font-semibold text-[var(--warning)]">Chạm để mở đáp án &amp; giải thích</summary>
+              <div class="mt-1.5 p-2.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">
+                <strong class="text-[var(--foreground)]">Đáp án ${LETTERS[q.answer]}:</strong> ${esc(q.explanation)}
+              </div>
+            </details>
+          `}
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    const k = e.key.toUpperCase();
+    const map = { A: 0, B: 1, C: 2, D: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+    if (map[k] !== undefined) {
+      const container = activeTab === 'olympia' ? '#oly-opts button:not(:disabled)' : (activeTab === 'practice' ? '#prac-opts button:not(:disabled)' : null);
+      if (container) {
+        const btns = document.querySelectorAll(container);
+        if (btns[map[k]]) btns[map[k]].click();
+      }
+    } else if (e.key === 'Enter') {
+      const nb = document.getElementById('oly-next-btn') || document.getElementById('pr-next');
+      if (nb) nb.click();
+    }
+  });
+
+  // Init
+  const bkCat = document.getElementById('bk-cat');
+  DATA.categories.forEach((c) => {
+    const o = document.createElement('option');
+    o.value = c.id;
+    o.textContent = c.name;
+    bkCat.appendChild(o);
+  });
+
+  document.getElementById('bk-q').addEventListener('input', renderBank);
+  bkCat.addEventListener('change', renderBank);
+  document.getElementById('bk-grade').addEventListener('change', renderBank);
+  document.getElementById('bk-toggle-ans').addEventListener('click', (e) => {
+    bankShowAns = !bankShowAns;
+    e.currentTarget.textContent = bankShowAns ? 'Ẩn đáp án (Tự nhẩm Flashcard)' : 'Hiện toàn bộ đáp án';
+    renderBank();
+  });
+
+  const sndBtn = document.getElementById('btn-sound');
+  const syncSnd = () => { sndBtn.textContent = store.soundOn ? '🔊 Âm thanh' : '🔇 Tắt tiếng'; };
+  syncSnd();
+  sndBtn.addEventListener('click', () => {
+    store.soundOn = !store.soundOn;
+    saveStore();
+    syncSnd();
+    if (store.soundOn) sfx('bell');
+  });
+
+  document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  document.getElementById('go-olympia').addEventListener('click', () => setTab('olympia'));
+  document.getElementById('go-practice').addEventListener('click', () => setTab('practice'));
+  document.getElementById('go-bank').addEventListener('click', () => setTab('bank'));
+
+  refreshHome();
+})();
+  </script>
+</body>
+</html>
